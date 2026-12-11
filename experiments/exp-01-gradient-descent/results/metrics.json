@@ -1,0 +1,147 @@
+{
+  "experiment": "EXP-01 gradient-descent-from-scratch",
+  "status": "VERIFIED",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "numpy": "2.5.5",
+    "device": "CPU only (no GPU used)",
+    "hardware": {
+      "cpu": "Intel Core i7-9750H @ 2.60GHz",
+      "cores": "6 physical / 12 logical",
+      "ram_gb": 7.8,
+      "gpu_present": "NVIDIA GeForce GTX 1660 Ti Max-Q (4GB) — 本实验未使用"
+    }
+  },
+  "data": {
+    "n_samples": 60,
+    "true_w": 0.85,
+    "true_b": 12.0,
+    "x_range": [
+      30.66,
+      117.81
+    ]
+  },
+  "main_run": {
+    "learning_rate": 0.0001,
+    "steps": 4000,
+    "loss_start": 6355.0535,
+    "loss_end": 14.736076,
+    "loss_reduction_pct": 99.77,
+    "learned_w": 0.974347,
+    "learned_b": 0.885011,
+    "diverged": false
+  },
+  "reference_ols": {
+    "w": 0.848553,
+    "b": 11.593403
+  },
+  "gd_vs_ols": {
+    "abs_diff_w": 0.125794,
+    "abs_diff_b": 10.708393,
+    "conclusion": "4000 步后 w 已接近闭式解，但 b 仍差 10.7，说明未标准化数据下两个参数收敛速度差很多，而不是算法写错了。"
+  },
+  "lr_sweep": {
+    "1e-06": {
+      "final_loss": 16.816211,
+      "diverged": false,
+      "steps_recorded": 400,
+      "w": 0.979503,
+      "b": 0.012415
+    },
+    "1e-05": {
+      "final_loss": 16.623567,
+      "diverged": false,
+      "steps_recorded": 400,
+      "w": 0.984501,
+      "b": 0.020644
+    },
+    "0.0001": {
+      "final_loss": 16.440032,
+      "diverged": false,
+      "steps_recorded": 400,
+      "w": 0.983545,
+      "b": 0.102025
+    },
+    "0.0002": {
+      "final_loss": 1341944728684.5447,
+      "diverged": true,
+      "steps_recorded": 21,
+      "w": -14325.523677,
+      "b": -168.276587
+    },
+    "0.001": {
+      "final_loss": 2863676997596.2144,
+      "diverged": true,
+      "steps_recorded": 5,
+      "w": -20927.368558,
+      "b": -245.830182
+    },
+    "0.005": {
+      "final_loss": 450999289649817.7,
+      "diverged": true,
+      "steps_recorded": 4,
+      "w": 262641.042792,
+      "b": 3085.346923
+    },
+    "0.01": {
+      "final_loss": 1796132560363.132,
+      "diverged": true,
+      "steps_recorded": 3,
+      "w": -16573.584415,
+      "b": -194.648855
+    }
+  },
+  "standardization_study": {
+    "x_mean": 76.7828,
+    "x_std": 25.3126,
+    "hessian_condition_number_raw": 66698.35,
+    "hessian_condition_number_standardized": 1.0,
+    "raw_4000_steps": {
+      "loss": 14.736076,
+      "w": 0.974347,
+      "b": 0.885011,
+      "dist_to_ols": 10.709131
+    },
+    "standardized_1000_steps": {
+      "learning_rate": 0.05,
+      "loss": 3.49509,
+      "w_in_raw_space": 0.848553,
+      "b_in_raw_space": 11.593403,
+      "dist_to_ols": 0.0
+    },
+    "conclusion": "标准化把 Hessian 条件数从千级降到个位数，用 1/4 的步数（1000 vs 4000）就得到距闭式解更近的参数。这就是「训练前先标准化特征」的真实依据，而不是经验教条。"
+  },
+  "edge_cases": {
+    "constant_input": {
+      "final_w": 1.346154,
+      "final_b": 0.269231,
+      "final_loss": 0.0,
+      "alternative_start_w": 100.0,
+      "alternative_start_b": -493.0,
+      "same_loss_different_params": true,
+      "note": "输入全为常数时 x 不携带可用于区分斜率和截距的信息，存在无穷多组 (w,b) 让损失恒为 0，即参数不可辨识（unidentifiable）。两个不同起点都收敛到损失 0，但得到完全不同的 (w,b)，这就是反例证据。"
+    },
+    "empty_dataset": {
+      "raised": true,
+      "error": "ValueError",
+      "message": "输入数据集为空：梯度下降需要至少 1 个样本。",
+      "note": "空输入被显式拒绝。修正前此处只产生 numpy RuntimeWarning 并返回 NaN。"
+    },
+    "length_mismatch": {
+      "raised": true,
+      "error": "ValueError",
+      "message": "operands could not be broadcast together with shapes (10,) (7,) ",
+      "note": "numpy 广播规则在长度不匹配时会直接抛错，这里确认该保护真实存在。"
+    },
+    "nan_in_label": {
+      "diverged_detected": true,
+      "final_loss": null,
+      "steps_before_stop": 1,
+      "note": "标签含 NaN 时损失立刻变 NaN，程序在首步内停止，而不是继续输出垃圾结果。"
+    }
+  },
+  "reproducibility": {
+    "same_seed_identical": true
+  }
+}

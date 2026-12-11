@@ -1,0 +1,423 @@
+{
+  "version": "0.1.0",
+  "updated": "2026-12-12",
+  "note": "知识图谱：一级模块 → 二级课程 → 三级知识点。prereq 表示前置依赖。status 取值见 AGENTS.md。",
+  "status_legend": [
+    "NOT_STARTED",
+    "RESEARCHING",
+    "DRAFTED",
+    "UNTESTED",
+    "VERIFIED",
+    "PUBLISHED"
+  ],
+  "levels": {
+    "L0": "完全零基础，理解概念",
+    "L1": "基础实践，可借助 AI 完成实验",
+    "L2": "工程应用，可独立构建与验收项目",
+    "L3": "高级原理，可深入研究、优化与分析系统",
+    "L4": "可阅读论文、分析架构、开展研究"
+  },
+  "modules": [
+    {
+      "id": "M01",
+      "title": "人工智能基础认知",
+      "title_en": "Foundations of AI",
+      "order": 1,
+      "prereq": [],
+      "lessons": [
+        {
+          "id": "K01-01",
+          "title": "人工智能是什么：从规则到学习",
+          "title_en": "What is AI: from rules to learning",
+          "level": "L0",
+          "prereq": [],
+          "status": "DRAFTED",
+          "goals": [
+            "区分「规则驱动」与「数据驱动」两类系统",
+            "说清 AI / 机器学习 / 深度学习三者的包含关系"
+          ],
+          "verify": "能举出身边 3 个规则驱动与 3 个数据驱动的例子并说明区别"
+        },
+        {
+          "id": "K01-02",
+          "title": "模型、参数与损失：机器到底在「学」什么",
+          "title_en": "Model, parameters and loss",
+          "level": "L0",
+          "prereq": ["K01-01"],
+          "status": "DRAFTED",
+          "goals": [
+            "用「猜一个公式 → 看错多少 → 改一点」解释学习过程",
+            "理解损失函数是把「错得多厉害」变成一个数字"
+          ],
+          "verify": "能对一个具体任务写出模型形式与损失含义"
+        },
+        {
+          "id": "K01-03",
+          "title": "梯度下降：机器如何一点点变聪明",
+          "title_en": "Gradient Descent",
+          "level": "L0-L2",
+          "prereq": ["K01-02"],
+          "status": "PUBLISHED",
+          "experiment": "EXP-01",
+          "goals": [
+            "用下山类比理解负梯度方向",
+            "理解学习率过大发散、过小太慢",
+            "能读懂并运行手写梯度下降代码",
+            "理解为什么训练前要标准化特征"
+          ],
+          "verify": "能独立复现 EXP-01 并解释 Hessian 条件数与收敛速度的关系"
+        },
+        {
+          "id": "K01-04",
+          "title": "训练、验证与测试：如何判断模型真的学会了",
+          "title_en": "Train/validation/test split and overfitting",
+          "level": "L1-L2",
+          "prereq": ["K01-03"],
+          "status": "NOT_STARTED",
+          "goals": ["理解过拟合与泛化", "理解为什么测试集不能用来调参"],
+          "verify": "能设计一个不被数据泄漏污染的实验划分"
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "title": "计算机与操作系统基础",
+      "title_en": "Computer and OS Fundamentals",
+      "order": 2,
+      "prereq": [],
+      "lessons": [
+        {
+          "id": "K02-01",
+          "title": "程序是怎样跑起来的：CPU、内存与磁盘",
+          "title_en": "How a program runs: CPU, RAM, disk",
+          "level": "L0",
+          "prereq": [],
+          "status": "DRAFTED",
+          "goals": ["理解 CPU 执行指令、内存做临时工作台、磁盘做长期存储"],
+          "verify": "能解释为什么内存不足时程序会崩，而磁盘不足时是另一回事"
+        },
+        {
+          "id": "K02-02",
+          "title": "文件、路径与命令行：与电脑对话的最小技能",
+          "title_en": "Files, paths and the command line",
+          "level": "L0-L1",
+          "prereq": ["K02-01"],
+          "status": "DRAFTED",
+          "goals": ["能看懂路径结构", "能执行 cd / ls / python 等基本命令"],
+          "verify": "能在终端里进入指定目录并运行一个 Python 脚本"
+        },
+        {
+          "id": "K02-03",
+          "title": "进程、线程与并发：为什么电脑能同时做很多事",
+          "title_en": "Process, thread and concurrency",
+          "level": "L2",
+          "prereq": ["K02-02"],
+          "status": "NOT_STARTED",
+          "goals": ["理解进程隔离与线程共享", "理解并发不等于并行"],
+          "verify": "能解释为什么 CPU 只有 6 核却能开几百个程序"
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "title": "Python 编程与数据结构",
+      "title_en": "Python Programming and Data Structures",
+      "order": 3,
+      "prereq": ["M02"],
+      "lessons": [
+        {
+          "id": "K03-01",
+          "title": "第一行 Python：变量、类型与表达式",
+          "title_en": "Variables, types and expressions",
+          "level": "L0-L1",
+          "prereq": ["K02-02"],
+          "status": "DRAFTED",
+          "goals": ["能读写变量", "理解整数/浮点/字符串/布尔四种基础类型"],
+          "verify": "能写一个计算 BMI 的小程序并正确输出"
+        },
+        {
+          "id": "K03-02",
+          "title": "列表、字典与循环：处理一堆数据",
+          "title_en": "Lists, dicts and loops",
+          "level": "L1",
+          "prereq": ["K03-01"],
+          "status": "DRAFTED",
+          "goals": ["能用列表存一批数据", "能用字典做键值查找", "能用 for 遍历"],
+          "verify": "能对 10 条成绩做平均分、最高分、及格率统计"
+        },
+        {
+          "id": "K03-03",
+          "title": "函数与模块：把代码变成可复用的零件",
+          "title_en": "Functions and modules",
+          "level": "L1-L2",
+          "prereq": ["K03-02"],
+          "status": "NOT_STARTED",
+          "goals": ["能定义带参数与返回值的函数", "能拆分模块并 import"],
+          "verify": "能把 EXP-01 的代码拆成可被 import 的模块"
+        },
+        {
+          "id": "K03-04",
+          "title": "NumPy 与向量化：为什么科学计算不用 for 循环",
+          "title_en": "NumPy and vectorization",
+          "level": "L2",
+          "prereq": ["K03-03"],
+          "status": "NOT_STARTED",
+          "goals": ["理解 ndarray 与广播", "理解向量化为什么快"],
+          "verify": "能把一段 for 循环改写成向量化并实测加速比"
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "title": "线性代数、概率统计与微积分",
+      "title_en": "Mathematics for AI",
+      "order": 4,
+      "prereq": ["M03"],
+      "lessons": [
+        {"id": "K04-01", "title": "向量与矩阵：把数据排成方阵", "level": "L1", "prereq": ["K03-04"], "status": "NOT_STARTED"},
+        {"id": "K04-02", "title": "导数与偏导：变化率就是坡度", "level": "L1-L2", "prereq": ["K04-01"], "status": "NOT_STARTED"},
+        {"id": "K04-03", "title": "概率与分布：不确定性如何量化", "level": "L1-L2", "prereq": ["K04-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M05",
+      "title": "数据清洗、数据分析与数据工程",
+      "title_en": "Data Engineering",
+      "order": 5,
+      "prereq": ["M03", "M04"],
+      "lessons": [
+        {"id": "K05-01", "title": "脏数据长什么样：缺失、重复与异常值", "level": "L1", "prereq": ["K03-04"], "status": "NOT_STARTED"},
+        {"id": "K05-02", "title": "Pandas 数据清洗实战", "level": "L2", "prereq": ["K05-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M06",
+      "title": "CPU、GPU、CUDA、VRAM 与算力",
+      "title_en": "Hardware and Compute",
+      "order": 6,
+      "prereq": ["M02"],
+      "lessons": [
+        {"id": "K06-01", "title": "CPU 与 GPU 的分工：为什么 AI 需要显卡", "level": "L0-L1", "prereq": ["K02-01"], "status": "NOT_STARTED"},
+        {"id": "K06-02", "title": "VRAM 与显存墙：模型能不能跑得动的硬门槛", "level": "L1-L2", "prereq": ["K06-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M07",
+      "title": "机器学习与经典算法",
+      "title_en": "Machine Learning",
+      "order": 7,
+      "prereq": ["M04", "M05"],
+      "lessons": [
+        {"id": "K07-01", "title": "线性回归：最简单的「学习」", "level": "L1-L2", "prereq": ["K01-03", "K04-02"], "status": "NOT_STARTED"},
+        {"id": "K07-02", "title": "分类与逻辑回归", "level": "L2", "prereq": ["K07-01"], "status": "NOT_STARTED"},
+        {"id": "K07-03", "title": "决策树与集成方法", "level": "L2", "prereq": ["K07-02"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M08",
+      "title": "深度学习与神经网络",
+      "title_en": "Deep Learning",
+      "order": 8,
+      "prereq": ["M07"],
+      "lessons": [
+        {"id": "K08-01", "title": "从线性到非线性：为什么需要激活函数", "level": "L2", "prereq": ["K07-01"], "status": "NOT_STARTED"},
+        {"id": "K08-02", "title": "反向传播：误差如何往回传", "level": "L2-L3", "prereq": ["K08-01", "K04-02"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M09",
+      "title": "PyTorch 与模型训练框架",
+      "title_en": "PyTorch",
+      "order": 9,
+      "prereq": ["M08"],
+      "lessons": [
+        {"id": "K09-01", "title": "张量与 autograd：框架替你做了什么", "level": "L2", "prereq": ["K08-02"], "status": "NOT_STARTED"},
+        {"id": "K09-02", "title": "训练循环的标准写法", "level": "L2", "prereq": ["K09-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M10",
+      "title": "自然语言处理",
+      "title_en": "NLP",
+      "order": 10,
+      "prereq": ["M08"],
+      "lessons": [
+        {"id": "K10-01", "title": "文字如何变成数字：从 one-hot 到词向量", "level": "L2", "prereq": ["K08-01"], "status": "NOT_STARTED"},
+        {"id": "K10-02", "title": "循环神经网络与序列建模", "level": "L2-L3", "prereq": ["K10-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M11",
+      "title": "Transformer 与 Attention",
+      "title_en": "Transformer and Attention",
+      "order": 11,
+      "prereq": ["M10"],
+      "lessons": [
+        {"id": "K11-01", "title": "Attention：让模型学会「回头看」", "level": "L2-L3", "prereq": ["K10-02"], "status": "NOT_STARTED"},
+        {"id": "K11-02", "title": "Transformer 架构拆解", "level": "L3", "prereq": ["K11-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M12",
+      "title": "大语言模型及其底层原理",
+      "title_en": "Large Language Models",
+      "order": 12,
+      "prereq": ["M11"],
+      "lessons": [
+        {"id": "K12-01", "title": "下一个词预测：大模型唯一的任务", "level": "L1-L2", "prereq": ["K11-02"], "status": "NOT_STARTED"},
+        {"id": "K12-02", "title": "预训练、微调与对齐", "level": "L2-L3", "prereq": ["K12-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M13",
+      "title": "Token、Tokenizer、Embedding 与上下文",
+      "title_en": "Tokens and Embeddings",
+      "order": 13,
+      "prereq": ["M12"],
+      "lessons": [
+        {"id": "K13-01", "title": "Tokenizer：为什么模型数的不是字", "level": "L1-L2", "prereq": ["K12-01"], "status": "NOT_STARTED"},
+        {"id": "K13-02", "title": "Embedding 与余弦相似度", "level": "L2", "prereq": ["K13-01"], "status": "NOT_STARTED"},
+        {"id": "K13-03", "title": "上下文窗口与长文本处理", "level": "L2", "prereq": ["K13-02"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M14",
+      "title": "Prompt Engineering 与 Context Engineering",
+      "title_en": "Prompt and Context Engineering",
+      "order": 14,
+      "prereq": ["M13"],
+      "lessons": [
+        {"id": "K14-01", "title": "提示词为什么有效：从概率分布理解", "level": "L1", "prereq": ["K13-01"], "status": "NOT_STARTED"},
+        {"id": "K14-02", "title": "上下文工程：把信息放对位置", "level": "L2", "prereq": ["K14-01", "K13-03"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M15",
+      "title": "API、SDK、后端服务及数据库",
+      "title_en": "Backend and Databases",
+      "order": 15,
+      "prereq": ["M03"],
+      "lessons": [
+        {"id": "K15-01", "title": "HTTP 与 API：程序之间怎么说话", "level": "L1-L2", "prereq": ["K03-03"], "status": "NOT_STARTED"},
+        {"id": "K15-02", "title": "数据库与 SQL 基础", "level": "L2", "prereq": ["K15-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M16",
+      "title": "RAG、向量检索与知识库",
+      "title_en": "RAG and Vector Retrieval",
+      "order": 16,
+      "prereq": ["M13", "M15"],
+      "lessons": [
+        {"id": "K16-01", "title": "向量检索：用「意思相近」找东西", "level": "L2", "prereq": ["K13-02"], "status": "NOT_STARTED"},
+        {"id": "K16-02", "title": "RAG 完整链路与失败模式", "level": "L2-L3", "prereq": ["K16-01", "K14-02"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M17",
+      "title": "AI Agent、记忆、规划与工具调用",
+      "title_en": "AI Agents",
+      "order": 17,
+      "prereq": ["M14", "M16"],
+      "lessons": [
+        {"id": "K17-01", "title": "Agent 与聊天机器人的本质区别", "level": "L1-L2", "prereq": ["K14-02"], "status": "NOT_STARTED"},
+        {"id": "K17-02", "title": "工具调用与函数调用", "level": "L2", "prereq": ["K17-01", "K15-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M18",
+      "title": "MCP、A2A、多 Agent 协作与工作流",
+      "title_en": "Multi-Agent and Protocols",
+      "order": 18,
+      "prereq": ["M17"],
+      "lessons": [
+        {"id": "K18-01", "title": "MCP 协议：给模型接上外部世界", "level": "L2-L3", "prereq": ["K17-02"], "status": "NOT_STARTED"},
+        {"id": "K18-02", "title": "多 Agent 协作的收益与风险", "level": "L3", "prereq": ["K18-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M19",
+      "title": "多模态、图像、视频与语音生成",
+      "title_en": "Multimodal AI",
+      "order": 19,
+      "prereq": ["M11"],
+      "lessons": [
+        {"id": "K19-01", "title": "扩散模型：从噪声里「雕刻」出图像", "level": "L2-L3", "prereq": ["K11-02"], "status": "NOT_STARTED"},
+        {"id": "K19-02", "title": "语音与视频生成的基本原理", "level": "L3", "prereq": ["K19-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M20",
+      "title": "模型微调、LoRA、强化学习与模型对齐",
+      "title_en": "Fine-tuning and Alignment",
+      "order": 20,
+      "prereq": ["M12"],
+      "lessons": [
+        {"id": "K20-01", "title": "全量微调与 LoRA：改模型的不同力度", "level": "L3", "prereq": ["K12-02"], "status": "NOT_STARTED"},
+        {"id": "K20-02", "title": "RLHF 与对齐：让模型符合人类偏好", "level": "L3-L4", "prereq": ["K20-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M21",
+      "title": "模型量化、本地部署及推理优化",
+      "title_en": "Quantization and Inference",
+      "order": 21,
+      "prereq": ["M06", "M12"],
+      "lessons": [
+        {"id": "K21-01", "title": "量化：用更少的位数换更小的显存", "level": "L2-L3", "prereq": ["K06-02"], "status": "NOT_STARTED"},
+        {"id": "K21-02", "title": "本地推理引擎与性能权衡", "level": "L3", "prereq": ["K21-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M22",
+      "title": "AI Coding、软件工程及自动化",
+      "title_en": "AI Coding and Engineering",
+      "order": 22,
+      "prereq": ["M03", "M15"],
+      "lessons": [
+        {"id": "K22-01", "title": "让 AI 写代码：能用在什么程度", "level": "L1-L2", "prereq": ["K15-01"], "status": "NOT_STARTED"},
+        {"id": "K22-02", "title": "测试、版本控制与可维护性", "level": "L2", "prereq": ["K22-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M23",
+      "title": "AI 安全、隐私、可靠性与模型评估",
+      "title_en": "AI Safety and Evaluation",
+      "order": 23,
+      "prereq": ["M12", "M16"],
+      "lessons": [
+        {"id": "K23-01", "title": "幻觉是怎样产生的", "level": "L2", "prereq": ["K12-01"], "status": "NOT_STARTED"},
+        {"id": "K23-02", "title": "如何科学评估一个 AI 系统", "level": "L2-L3", "prereq": ["K23-01"], "status": "NOT_STARTED"}
+      ]
+    },
+    {
+      "id": "M24",
+      "title": "企业 AI 落地、商业应用与综合项目",
+      "title_en": "AI in Production",
+      "order": 24,
+      "prereq": ["M17", "M21", "M23"],
+      "lessons": [
+        {"id": "K24-01", "title": "从 Demo 到生产：差在哪", "level": "L3", "prereq": ["K23-02"], "status": "NOT_STARTED"},
+        {"id": "K24-02", "title": "综合项目：端到端交付一个 AI 应用", "level": "L3", "prereq": ["K24-01"], "status": "NOT_STARTED"}
+      ]
+    }
+  ],
+  "coverage_matrix": {
+    "note": "诚实记录覆盖状态，禁止宣称已覆盖全球全部 AI 知识。",
+    "modules_total": 24,
+    "modules_published": 1,
+    "lessons_total": 55,
+    "lessons_published": 1,
+    "lessons_drafted": 8,
+    "lessons_not_started": 46,
+    "known_gaps": [
+      "计算机视觉（CNN、检测、分割）尚未列为独立模块，当前挂在 M19 下待拆分",
+      "机器人学与具身智能尚未建立模块",
+      "搜索算法与经典规划（A*、MCTS）尚未建立模块",
+      "知识图谱与本体工程尚未建立模块",
+      "MLOps / LLMOps 工程化尚未建立模块",
+      "信息检索理论与搜索引擎排序尚未建立模块",
+      "AI 产品设计与商业模式尚未建立模块"
+    ]
+  }
+}

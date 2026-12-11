@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+*.pth
+
+# 模型与数据（不进 Git）
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+safetensors/
+models/
+datasets/
+
+# 临时与缓存
+tmp/
+temp/
+.cache/
+*.log
+*.tmp
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+
+# 系统
+Thumbs.db
+desktop.ini

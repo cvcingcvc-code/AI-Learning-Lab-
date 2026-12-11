@@ -1,0 +1,73 @@
+{
+  "version": "0.1.0",
+  "updated": "2026-12-12",
+  "note": "实验登记表。每条记录必须能指向真实可执行的脚本与真实结果文件。UNTESTED 表示未验证，不得冒充已验证。",
+  "hardware_baseline": {
+    "note": "性能类实验必须引用此基线，禁止在不同硬件上直接比较数字",
+    "cpu": "Intel Core i7-9750H @ 2.60GHz",
+    "cores": "6 physical / 12 logical",
+    "ram_gb": 7.8,
+    "gpu": "NVIDIA GeForce GTX 1660 Ti with Max-Q Design, 4GB VRAM",
+    "gpu_cuda_verified": false,
+    "os": "Windows 11 (10.0.26300)",
+    "python": "3.13.14"
+  },
+  "experiments": [
+    {
+      "id": "EXP-01",
+      "title": "手动实现梯度下降",
+      "title_en": "Gradient Descent from Scratch",
+      "knowledge_point": "K01-03",
+      "status": "VERIFIED",
+      "device": "CPU",
+      "gpu_used": false,
+      "gpu_not_used_reason": "数据量 60 条，GPU 传输开销远大于计算收益，刻意不用",
+      "dependencies": {
+        "python": "3.13.14",
+        "numpy": "2.5.5"
+      },
+      "code": "experiments/exp-01-gradient-descent/run_experiment.py",
+      "results": "experiments/exp-01-gradient-descent/results/metrics.json",
+      "trajectories": "experiments/exp-01-gradient-descent/results/history_lr.json",
+      "run_command": "python run_experiment.py",
+      "runtime_seconds": 0.6,
+      "key_findings": [
+        "损失从 6355.05 降至 14.7361（−99.77%），4000 步，lr=1e-4",
+        "学习率临界点落在 1e-4 与 2e-4 之间（实测），理论值 2/λmax ≈ 1.67e-4（独立推导）→ 相互吻合",
+        "未标准化 Hessian 条件数 66698.4，标准化后 1.0000",
+        "标准化后 1000 步即达距闭式解 0.0000，未标准化 4000 步仍差 10.7091",
+        "同种子两次运行损失轨迹逐位一致（复现性通过）"
+      ],
+      "tests": {
+        "normal_path": "PASS",
+        "empty_input": "PASS（显式 ValueError）",
+        "length_mismatch": "PASS（广播报错）",
+        "nan_in_label": "PASS（首步检测并停止）",
+        "constant_input_unidentifiable": "PASS（双起点同损失不同参数）",
+        "reproducibility": "PASS",
+        "control_group": "PASS（标准化 vs 未标准化对照）"
+      },
+      "known_limitations": [
+        "仅一维特征",
+        "仅批量梯度下降，未覆盖 SGD/mini-batch",
+        "未做学习率临界值的二分精确定位（无教学增益）"
+      ],
+      "verified_at": "2026-12-12"
+    }
+  ],
+  "planned_experiments": [
+    {"id": "EXP-02", "title": "训练/验证/测试划分与过拟合演示", "knowledge_point": "K01-04", "device": "CPU", "status": "NOT_STARTED"},
+    {"id": "EXP-03", "title": "Python 基础程序（BMI 计算器 + 成绩统计）", "knowledge_point": "K03-01/02", "device": "CPU", "status": "NOT_STARTED"},
+    {"id": "EXP-04", "title": "NumPy 向量化 vs for 循环性能对比", "knowledge_point": "K03-04", "device": "CPU", "status": "NOT_STARTED"},
+    {"id": "EXP-05", "title": "CPU vs GPU 矩阵乘法性能对比", "knowledge_point": "K06-01", "device": "CPU+GPU", "status": "NOT_STARTED"},
+    {"id": "EXP-06", "title": "Pandas 数据清洗实战", "knowledge_point": "K05-02", "device": "CPU", "status": "NOT_STARTED"},
+    {"id": "EXP-07", "title": "手动实现两层神经网络与反向传播", "knowledge_point": "K08-02", "device": "CPU", "status": "NOT_STARTED"},
+    {"id": "EXP-08", "title": "PyTorch 训练 MNIST", "knowledge_point": "K09-02", "device": "CPU", "status": "NOT_STARTED"},
+    {"id": "EXP-09", "title": "Attention 最小实现", "knowledge_point": "K11-01", "device": "CPU", "status": "NOT_STARTED"},
+    {"id": "EXP-10", "title": "Tokenizer 与 Embedding 实验", "knowledge_point": "K13-01/02", "device": "CPU", "status": "NOT_STARTED"},
+    {"id": "EXP-11", "title": "向量相似度检索", "knowledge_point": "K16-01", "device": "CPU", "status": "NOT_STARTED"},
+    {"id": "EXP-12", "title": "RAG 检索与生成对照实验（含失败模式）", "knowledge_point": "K16-02", "device": "CPU", "status": "NOT_STARTED"},
+    {"id": "EXP-13", "title": "Agent 工具调用", "knowledge_point": "K17-02", "device": "CPU", "status": "NOT_STARTED"},
+    {"id": "EXP-14", "title": "本地小模型运行与量化前后对比", "knowledge_point": "K21-01", "device": "GPU", "status": "NOT_STARTED"}
+  ]
+}

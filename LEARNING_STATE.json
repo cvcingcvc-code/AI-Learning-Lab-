@@ -1,0 +1,84 @@
+{
+  "version": "0.1.0",
+  "updated": "2026-12-12T01:00:00+08:00",
+  "note": "本文件区分「AI 研究进度」与「用户学习进度」。AI 完成不等于用户学会。",
+  "legend": {
+    "NOT_STARTED": "未开始",
+    "RESEARCHING": "研究中",
+    "DRAFTED": "已形成初稿",
+    "UNTESTED": "尚未完成实验验证",
+    "VERIFIED": "技术内容已通过验证",
+    "PUBLISHED": "教材已通过验收并入库"
+  },
+  "ai_research_progress": {
+    "note": "AI 侧的课程生产与验证进度",
+    "modules_total": 24,
+    "modules_with_content": 3,
+    "knowledge_points_total": 55,
+    "by_status": {
+      "PUBLISHED": 1,
+      "VERIFIED": 0,
+      "DRAFTED": 8,
+      "UNTESTED": 0,
+      "RESEARCHING": 0,
+      "NOT_STARTED": 46
+    },
+    "published": [
+      {
+        "id": "K01-03",
+        "title": "梯度下降：机器是怎么「学会」的",
+        "module": "M01",
+        "experiment": "EXP-01",
+        "artifacts": {
+          "markdown": "textbooks/K01-03-gradient-descent.md",
+          "pdf_b5": "textbooks/K01-03-gradient-descent-B5.pdf",
+          "pdf_mobile": "textbooks/K01-03-gradient-descent-mobile.pdf",
+          "pptx": "slides/K01-03-gradient-descent.pptx",
+          "diagrams": [
+            "diagrams/fig1-landscape.svg|png",
+            "diagrams/fig2-learning-rate.svg|png",
+            "diagrams/fig3-standardization.svg|png",
+            "diagrams/fig4-training-loop.svg|png"
+          ],
+          "experiment_code": "experiments/exp-01-gradient-descent/run_experiment.py",
+          "experiment_results": "experiments/exp-01-gradient-descent/results/metrics.json"
+        },
+        "verification": {
+          "experiment_executed": true,
+          "experiment_reproducible": true,
+          "pdf_layout_checked": "PASS (17p B5 / 21p mobile, 0 overflow, 0 blank, 0 garbled)",
+          "pptx_layout_checked": "PASS (33 slides, 0 out-of-bounds, 0 overflow, 0 overlap, 0 empty)",
+          "checker_sensitivity_validated": true,
+          "human_read_test": "HUMAN_UNTESTED",
+          "scientific_review": "PASS (EVAL-K01-03-01, 92/100)"
+        },
+        "published_at": "2026-12-12"
+      }
+    ],
+    "drafted_pending": [
+      "K01-01 人工智能是什么：从规则到学习",
+      "K01-02 模型、参数与损失",
+      "K02-01 程序是怎样跑起来的",
+      "K02-02 文件、路径与命令行",
+      "K03-01 第一行 Python",
+      "K03-02 列表、字典与循环",
+      "K01-04 训练、验证与测试（依赖 K01-03，可优先推进）",
+      "K03-03 函数与模块（依赖 K03-02）"
+    ]
+  },
+  "learner_progress": {
+    "note": "★ 用户本人的真实学习进度。AI 已发布课程不代表用户已学会。此处只能由用户本人确认后更新。",
+    "user_confirmed_lessons": [],
+    "self_reported_ability": "未评估",
+    "last_user_activity": null,
+    "disclaimer": "本项目所有「AI 已完成」记录均不构成用户已掌握的证据。未经用户本人练习与自测确认，本字段保持空。"
+  },
+  "environment": {
+    "workspace": "F:\\AI-Learning-Lab-workspace",
+    "repo": "F:\\AI-Learning-Lab-workspace\\repo",
+    "venv": "F:\\AI-Learning-Lab-workspace\\venv",
+    "python": "3.13.14",
+    "gpu_available": "GTX 1660 Ti Max-Q 4GB (CUDA 可用性未验证)",
+    "renderer_available": "none (no PowerPoint/LibreOffice/WPS) -> programmatic layout check only"
+  }
+}
