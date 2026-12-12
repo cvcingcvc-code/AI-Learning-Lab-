@@ -1,0 +1,17 @@
+# AI-Learning-Lab 运行依赖
+# 实测环境：Windows 11 + Python 3.13.14（venv）
+# 安装：python -m venv venv && venv/Scripts/python -m pip install -r requirements.txt
+#
+# 说明：
+#   - matplotlib 用于生成图解（SVG + PNG），且必须能加载微软雅黑，否则中文变方框
+#   - python-pptx 用于生成 PPTX 并做几何校验
+#   - reportlab 用于生成 B5 / 手机双版 PDF（中文依赖 wordWrap="CJK"）
+#   - pypdfium2 用于逐字符校验 PDF 越界（这是唯一能查出 CJK 行末溢出的手段）
+#   - pandas 目前仅实验数据整理用，教材构建不依赖
+numpy==2.5.5
+pandas==3.1.2
+matplotlib==3.11.2
+python-pptx==1.0.2
+reportlab==5.1.3
+pypdfium2==5.15.2
+pillow==13.0.0

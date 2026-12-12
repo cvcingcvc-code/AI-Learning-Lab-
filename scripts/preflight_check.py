@@ -1,6 +1,7 @@
 """发布前完整性校验：链接、敏感信息、教材与实验结果一致性"""
 import json
 import re
+import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
@@ -87,3 +88,22 @@ for p in root.rglob("*"):
 print(f"files > 5MB: {len(big)}")
 for b in big:
     print("   ", b)
+
+# 审计发现（ERR-2026-12-12-19）：旧版只打印结论、始终退出 0，
+# 门禁无法据此拦截。断链 / 敏感信息 / 数字不符都必须是硬失败。
+print("\n=== 结论 ===")
+failed = []
+if bad:
+    failed.append(f"断链 {len(bad)} 处")
+if hits:
+    failed.append(f"敏感信息 {len(hits)} 处")
+if not allok:
+    failed.append("教材数字与 metrics 不符")
+if big:
+    # 大文件只警告：本项目的 PDF/PPTX 均远小于 5MB，超限通常说明误提交了二进制
+    print(f"[warn] {len(big)} 个文件超过 5MB，请确认是否应入库")
+if failed:
+    print("[preflight] FAIL — " + "；".join(failed))
+    sys.exit(1)
+print("[preflight] PASS")
+sys.exit(0)

@@ -184,3 +184,12 @@ if __name__ == "__main__":
         for it in rep["issues"]["out_of_bounds"]:
             print("   ", json.dumps(it, ensure_ascii=False))
     print(f"\n[report] {out}")
+
+    # 审计发现（ERR-2026-12-12-18）：旧版无论有多少缺陷都以 0 退出，
+    # 导致 CI 门禁「全绿」而实际有溢出。退出码必须反映结论。
+    bad = sum(rep["summary"].values())
+    if bad:
+        print(f"[verdict] FAIL — {bad} 处缺陷")
+        sys.exit(1)
+    print("[verdict] PASS — 0 缺陷")
+    sys.exit(0)

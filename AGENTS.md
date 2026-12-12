@@ -186,15 +186,20 @@ PPT 是讲演辅助，不是教材的复制品。
 本机**没有** PowerPoint / LibreOffice / WPS，无法截图渲染。因此使用**程序化几何校验**，并已验证校验器灵敏度：
 
 ```bash
-# PDF：逐字符坐标检测越界 + 空页 + 乱码
-python scripts/check_pdf_layout.py <file.pdf>
+# 【唯一入口】全量门禁：8 份 PDF + 4 份 PPTX + 一致性 + 自检 + 引用 + JSON + 预检
+python scripts/gate.py          # 任何一项失败 → 退出码 1
 
-# PPTX：形状越界 + 溢出 + 重叠 + 空页 + 字体 + 图片
-python scripts/check_pptx_layout.py <file.pptx>
+# 单项调试时才单独调用（注意 PDF 边距：-B5.pdf 用 18，-mobile.pdf 用 13，
+# 传错会产生大量假溢出并覆盖 *.layout-check.json —— ERR-2026-12-12-20）
+python scripts/check_pdf_layout.py textbooks/K01-02-B5.pdf 18
+python scripts/check_pptx_layout.py slides/K01-02.pptx
 ```
+
+**提交前跑 `gate.py`，不要自己拼命令**——边距由文件名自动推导，不给传参出错的机会。
 
 **校验器必须先用合成缺陷文件验证灵敏度**（见 `scripts/check_pptx_layout.py` 的用法记录）。
 校验器全绿 ≠ 一定没问题；校验器抓不到缺陷才是真问题。
+**校验器还必须用退出码表达结论**——只打印不返回非零的"检查"等于没有检查（ERR-2026-12-12-18/19）。
 
 ---
 

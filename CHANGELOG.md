@@ -4,6 +4,87 @@
 
 ---
 
+## [0.2.0] — 2026-12-12
+
+交接前的代码审计。这一轮没有新增课程，只做**降低接手门槛**和**修掉会撒谎的门禁**。
+
+### 新增
+
+- `HANDOFF.md` —— 接手必读：现状、五分钟上手、文档权威顺序、已知限制、踩坑 Top10
+- `requirements.txt` —— 锁定实测版本，接手不用猜版本
+- `scripts/gate.py` —— **唯一门禁入口**，边距由文件名推导
+
+### 修复（审计发现，均记入 ERROR_LIBRARY）
+
+- **ERR-2026-12-12-18**：`check_pptx_layout.py` 无论多少缺陷都退出 0 → 改为缺陷数 > 0 退出 1。
+  此前"全绿"结论依赖人肉看输出，无人值守时会放行有溢出的课件。
+- **ERR-2026-12-12-19**：`preflight_check.py` 只打印 `ALL MATCH`，无退出码 → 断链/敏感信息/数字不符均改为硬失败。
+- **ERR-2026-12-12-20**：PDF 边距靠人传参，误传 18mm 给手机版产出 194 条假溢出并覆盖证据 JSON
+  → 恢复被污染证据；新增 `gate.py` 从文件名推导边距，不给人传参机会。
+
+### 文档
+
+- `NEXT_TASKS.md`：已完成的两课移入存档，P0 改为 K03-02 / K02-01-02 / K01-01
+- `AGENTS.md` §6.3：门禁改为 `gate.py`，并写明"校验器必须用退出码表达结论"
+- `README.md`：顶部指向 `HANDOFF.md`
+- `CHANGELOG.md`：修正版本段倒序错乱（原为 0.1.0 → 0.1.2 → 0.1.1）
+
+### 验证
+
+- `python scripts/gate.py` → **18/18 PASS，退出码 0**
+- 门禁自证：先在代码注释里引用未定义的 ERR-18/19/20，门禁立即报"悬空引用"并退出 1；补齐后转绿
+
+---
+
+## [0.1.2] — 2026-12-12
+
+补齐 Python 基础教学断层，并修正实验注册表的历史失同步。
+
+### 新增
+
+#### 课程内容
+- **K03-01《第一行 Python：变量、类型与表达式》** → `PUBLISHED`（EVAL 93/100）
+  - `textbooks/K03-01-first-python.md`（13 节，零基础编程起点）
+  - `textbooks/K03-01-B5.pdf`（16 页）/ `-mobile.pdf`（21 页）
+  - `slides/K03-01.pptx`（21 页）
+  - `curriculum/_lessons/K03-01.json`
+
+#### 实验
+- **EXP-04 Python 基础程序** → `VERIFIED`
+  - 24/24 可失败断言，覆盖变量/类型/运算符/浮点精度/真值测试/BMI 边界/循环
+  - BMI 阈值来自 WS/T 428-2013 官方标准并用 2024 版释义交叉验证
+  - 重跑核心字段逐位一致
+
+#### 图解与工具
+- `fig-k0301-bmi-flow`、`fig-k0301-types`（各 SVG+PNG）
+- `check_consistency.py` 新增 K03-01 的 12 个溯源锚点
+
+### 修正
+- `EXPERIMENT_REGISTRY.json` 硬件基线 GPU 显存 4GB → 6144 MiB（uint32 溢出旧值）
+- 实验编号失同步：补登 EXP-02/EXP-03/EXP-04 真实记录，planned 顺延
+- EXP-01 脚本与结果文件里的 GPU 描述 4GB → 6GB
+- 审查发现并修正 3 处缺陷，记入 ERR-2026-12-12-15/16/17
+
+### 验证
+- 4 课 PPTX 几何校验 0 缺陷；8 份 PDF 布局全 PASS
+- `check_consistency.py` PASS，自检 3/3，锚点注入测试精准抓错
+- 进度由 `progress.py` 唯一计算：56 知识点 / 4 发布 / 4 初稿 / 48 未开始
+
+---
+
+## [0.1.1] — 2026-12-12
+
+补齐 K01-02 / K01-04 闭环与科学审查报告。
+
+- **K01-02《模型、参数与损失》** → `PUBLISHED`（EVAL 93/100）
+- **K01-04《训练/验证/测试与过拟合》** → `PUBLISHED`（EVAL 94/100）
+- EXP-02 损失函数敏感性、EXP-03 过拟合与数据泄漏 → `VERIFIED`
+- 流水线：`lib_theme.py`、`build_lesson.py`、`progress.py`、`check_consistency.py`
+- 统一进度计算源，消除 55/56/46/47 统计冲突
+- GPU 显存 4GB → 6GB（uint32 溢出），全库错误编号统一
+
+---
+
 ## [0.1.0] — 2026-12-12
 
 首个可验证、可交付、可复现的学习闭环。
@@ -77,55 +158,6 @@
 - 工作区：`F:\AI-Learning-Lab-workspace`（F 盘 57G 可用）
 - Python 3.13.14 / NumPy 2.5.5 / python-pptx 1.0.2 / reportlab 5.1.3 / matplotlib 3.11.2
 - CPU only（GTX 1660 Ti 未在本轮使用）
-
----
-
-## [0.1.2] — 2026-12-12
-
-补齐 Python 基础教学断层，并修正实验注册表的历史失同步。
-
-### 新增
-
-#### 课程内容
-- **K03-01《第一行 Python：变量、类型与表达式》** → `PUBLISHED`（EVAL 93/100）
-  - `textbooks/K03-01-first-python.md`（13 节，零基础编程起点）
-  - `textbooks/K03-01-B5.pdf`（16 页）/ `-mobile.pdf`（21 页）
-  - `slides/K03-01.pptx`（21 页）
-  - `curriculum/_lessons/K03-01.json`
-
-#### 实验
-- **EXP-04 Python 基础程序** → `VERIFIED`
-  - 24/24 可失败断言，覆盖变量/类型/运算符/浮点精度/真值测试/BMI 边界/循环
-  - BMI 阈值来自 WS/T 428-2013 官方标准并用 2024 版释义交叉验证
-  - 重跑核心字段逐位一致
-
-#### 图解与工具
-- `fig-k0301-bmi-flow`、`fig-k0301-types`（各 SVG+PNG）
-- `check_consistency.py` 新增 K03-01 的 12 个溯源锚点
-
-### 修正
-- `EXPERIMENT_REGISTRY.json` 硬件基线 GPU 显存 4GB → 6144 MiB（uint32 溢出旧值）
-- 实验编号失同步：补登 EXP-02/EXP-03/EXP-04 真实记录，planned 顺延
-- EXP-01 脚本与结果文件里的 GPU 描述 4GB → 6GB
-- 审查发现并修正 3 处缺陷，记入 ERR-2026-12-12-15/16/17
-
-### 验证
-- 4 课 PPTX 几何校验 0 缺陷；8 份 PDF 布局全 PASS
-- `check_consistency.py` PASS，自检 3/3，锚点注入测试精准抓错
-- 进度由 `progress.py` 唯一计算：56 知识点 / 4 发布 / 4 初稿 / 48 未开始
-
----
-
-## [0.1.1] — 2026-12-12
-
-补齐 K01-02 / K01-04 闭环与科学审查报告。
-
-- **K01-02《模型、参数与损失》** → `PUBLISHED`（EVAL 93/100）
-- **K01-04《训练/验证/测试与过拟合》** → `PUBLISHED`（EVAL 94/100）
-- EXP-02 损失函数敏感性、EXP-03 过拟合与数据泄漏 → `VERIFIED`
-- 流水线：`lib_theme.py`、`build_lesson.py`、`progress.py`、`check_consistency.py`
-- 统一进度计算源，消除 55/56/46/47 统计冲突
-- GPU 显存 4GB → 6GB（uint32 溢出），全库错误编号统一
 
 ---
 
