@@ -225,6 +225,21 @@
     "val_mse_final": 0.13687,
     "note": "训练损失单调下降，验证损失先降后升。最低点之后继续训练，只是在背噪声。"
   },
+  "degree_test_control": {
+    "rows": [
+      {
+        "degree": 4,
+        "train_n": 18,
+        "test_mse": 0.18742
+      },
+      {
+        "degree": 5,
+        "train_n": 18,
+        "test_mse": 0.17119
+      }
+    ],
+    "note": "同 prep、同测试集，都用全部 18 条训练的对照。用于证明诚实路线测试分更差来自「训练数据更少」，而非「4 阶比 5 阶更真实最优」——实测 5 阶测试分仍优于 4 阶。"
+  },
   "data_leakage": {
     "leaked_best_degree": 5,
     "leaked_reported_val_mse": 0.11535,

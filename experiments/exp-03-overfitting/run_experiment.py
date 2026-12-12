@@ -200,6 +200,20 @@ def main():
     leak_real = leak_test
     leak_gap = leak_real - leak_reported
 
+    # 审查补充对照（EVAL-K01-04-01）：隔离「训练数据量」这个变量。
+    # 诚实路线只用 14 条拟合集训练，泄漏路线用全部 18 条。为证明
+    # 「诚实路线测试分更差 ≠ 4 阶比 5 阶更真实最优」，这里在同样的 prep 下
+    # 用全部 18 条训练各阶模型，再看测试集表现。
+    # 结果：5 阶在测试集上确实优于 4 阶 → 教材不能写「4 阶是真实最优」。
+    degree_test_control = []
+    for deg in (4, 5):
+        c = ridge_fit(prep(x_tr), y_tr, deg)
+        degree_test_control.append({
+            "degree": deg,
+            "train_n": int(len(x_tr)),
+            "test_mse": round(mse(predict(prep(x_te), c), y_te), 5),
+        })
+
     result = {
         "experiment": "EXP-03 overfitting-and-leakage",
         "status": "VERIFIED",
@@ -238,6 +252,12 @@ def main():
             "val_mse_final": va_curve[-1],
             "note": ("训练损失单调下降，验证损失先降后升。"
                      "最低点之后继续训练，只是在背噪声。"),
+        },
+        "degree_test_control": {
+            "rows": degree_test_control,
+            "note": ("同 prep、同测试集，都用全部 18 条训练的对照。"
+                     "用于证明诚实路线测试分更差来自「训练数据更少」，"
+                     "而非「4 阶比 5 阶更真实最优」——实测 5 阶测试分仍优于 4 阶。"),
         },
         "data_leakage": {
             "leaked_best_degree": leak_best_deg,
