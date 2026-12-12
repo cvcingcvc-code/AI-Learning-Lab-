@@ -17,8 +17,8 @@
 |---|---|
 | 一级模块 | 24 |
 | 知识点总数 | 56 |
-| `PUBLISHED` | **3** |
-| `DRAFTED` | 5 |
+| `PUBLISHED` | **4** |
+| `DRAFTED` | 4 |
 | `NOT_STARTED` | 48 |
 
 **这个表不好看，但它是真的。** 本项目拒绝用「已覆盖 56 个知识点」这种说法——
@@ -53,7 +53,7 @@
 
 | 编号 | 知识点 | 层级 | 前置 | 状态 |
 |---|---|---|---|---|
-| K03-01 | 第一行 Python：变量、类型与表达式 | L0–L1 | K02-02 | `DRAFTED` |
+| K03-01 | **第一行 Python：变量、类型与表达式** | L0–L1 | — | **`PUBLISHED`** · [教材](../textbooks/K03-01-first-python.md) · [实验](../experiments/exp-04-python-basics/) · [PPT](../slides/K03-01.pptx) |
 | K03-02 | 列表、字典与循环 | L1 | K03-01 | `DRAFTED` |
 | K03-03 | 函数与模块 | L1–L2 | K03-02 | `NOT_STARTED` |
 | K03-04 | NumPy 与向量化 | L2 | K03-03 | `NOT_STARTED` |

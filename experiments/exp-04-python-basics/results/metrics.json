@@ -1,0 +1,256 @@
+{
+  "experiment": "EXP-04",
+  "status": "VERIFIED",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "dependencies": "仅标准库（math/platform/sys/pathlib 之外无第三方依赖）"
+  },
+  "standard": {
+    "name": "WS/T 428-2013《成人体重判定》表 1",
+    "source": "https://www.nhc.gov.cn/wjw/yingyang/201308/a233d450fdbc47c5ad4f08b7e394d1e8/files/1739783525660_19757.pdf",
+    "thresholds": {
+      "体重过低": "BMI < 18.5",
+      "体重正常": "18.5 <= BMI < 24.0",
+      "超重": "24.0 <= BMI < 28.0",
+      "肥胖": "BMI >= 28.0"
+    }
+  },
+  "language_facts": {
+    "width_times_height": 900,
+    "eight_div_five": 1.6,
+    "eight_div_five_type": "float",
+    "seventeen_floor_div_three": 5,
+    "seventeen_mod_three": 2,
+    "two_pow_seven": 128,
+    "bool_is_subclass_of_int": true,
+    "true_plus_one": 2,
+    "mixed_type_result": 14.0,
+    "mixed_type_result_kind": "float",
+    "float_sum_01_02": 0.30000000000000004,
+    "float_sum_equals_03": false,
+    "float_sum_rounded": 0.3,
+    "truth_values": {
+      "bool_0": false,
+      "bool_0_0": false,
+      "bool_empty_str": false,
+      "bool_str_0": true
+    }
+  },
+  "bmi_results": [
+    {
+      "name": "甲",
+      "weight_kg": 50,
+      "height_m": 1.75,
+      "bmi_rounded": 16.33,
+      "category": "体重过低"
+    },
+    {
+      "name": "乙",
+      "weight_kg": 68,
+      "height_m": 1.75,
+      "bmi_rounded": 22.2,
+      "category": "体重正常"
+    },
+    {
+      "name": "丙",
+      "weight_kg": 82,
+      "height_m": 1.75,
+      "bmi_rounded": 26.78,
+      "category": "超重"
+    },
+    {
+      "name": "丁",
+      "weight_kg": 95,
+      "height_m": 1.75,
+      "bmi_rounded": 31.02,
+      "category": "肥胖"
+    }
+  ],
+  "score_stats": {
+    "scores": [
+      85,
+      92,
+      78,
+      90,
+      66
+    ],
+    "total": 411,
+    "average": 82.2,
+    "max": 92,
+    "min": 66
+  },
+  "checks": [
+    {
+      "name": "变量赋值后可用于表达式",
+      "got": "900",
+      "expected": "900",
+      "pass": true,
+      "note": "对应官方教程 width=20; height=5*9; width*height -> 900"
+    },
+    {
+      "name": "整数除法 / 返回 float",
+      "got": "float",
+      "expected": "float",
+      "pass": true,
+      "note": "Python 3 中 / 总是 true division，返回 float"
+    },
+    {
+      "name": "地板除 // 返回 int",
+      "got": "int",
+      "expected": "int",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "取余 % 的值",
+      "got": "2",
+      "expected": "2",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "幂运算 **",
+      "got": "128",
+      "expected": "128",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "bool 是 int 的子类",
+      "got": "True",
+      "expected": "True",
+      "pass": true,
+      "note": "stdtypes.html: Booleans are a subtype of integers"
+    },
+    {
+      "name": "True 在数值上下文等于 1",
+      "got": "2",
+      "expected": "2",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "int 与 float 混合运算结果为 float",
+      "got": "float",
+      "expected": "float",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "0.1+0.2 不等于 0.3（二进制浮点）",
+      "got": "False",
+      "expected": "False",
+      "pass": true,
+      "note": "实际得到 0.30000000000000004"
+    },
+    {
+      "name": "round 可得到期望的一位小数",
+      "got": "0.3",
+      "expected": "0.3",
+      "pass": true,
+      "note": "教学要点：比较浮点数用容差或 round，不要用 =="
+    },
+    {
+      "name": "0 的真值为 False",
+      "got": "False",
+      "expected": "False",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "0.0 的真值为 False",
+      "got": "False",
+      "expected": "False",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "空字符串的真值为 False",
+      "got": "False",
+      "expected": "False",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "非空字符串的真值为 True",
+      "got": "True",
+      "expected": "True",
+      "pass": true,
+      "note": "注意：字符串 '0' 非空，所以为真 —— 与数字 0 相反"
+    },
+    {
+      "name": "BMI 四人分类序列",
+      "got": "['体重过低', '体重正常', '超重', '肥胖']",
+      "expected": "['体重过低', '体重正常', '超重', '肥胖']",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "边界 18.5 归正常",
+      "got": "体重正常",
+      "expected": "体重正常",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "边界 24.0 归超重",
+      "got": "超重",
+      "expected": "超重",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "边界 28.0 归肥胖",
+      "got": "肥胖",
+      "expected": "肥胖",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "边界 18.49999 归过低",
+      "got": "体重过低",
+      "expected": "体重过低",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "成绩总分",
+      "got": "411",
+      "expected": "411",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "成绩平均分（float）",
+      "got": "82.2",
+      "expected": "82.2",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "最高分",
+      "got": "92",
+      "expected": "92",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "最低分",
+      "got": "66",
+      "expected": "66",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "name": "BMI 计算可复现",
+      "got": "22.20408163265306",
+      "expected": "22.20408163265306",
+      "pass": true,
+      "note": ""
+    }
+  ],
+  "checks_total": 24,
+  "checks_passed": 24,
+  "conclusion": "24 条断言全部通过：变量赋值、类型关系（bool 是 int 子类）、运算符语义（/ 返回 float、// 取整、% 取余、** 幂）、浮点精度陷阱、真值测试、BMI 边界判定、循环累加，以及同输入计算可复现。所有数字来自本机真实运行。"
+}

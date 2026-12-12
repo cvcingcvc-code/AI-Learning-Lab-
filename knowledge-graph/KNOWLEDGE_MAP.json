@@ -156,7 +156,7 @@
           "prereq": [
             "K02-02"
           ],
-          "status": "DRAFTED",
+          "status": "PUBLISHED",
           "goals": [
             "能读写变量",
             "理解整数/浮点/字符串/布尔四种基础类型"

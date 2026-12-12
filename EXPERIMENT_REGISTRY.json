@@ -7,10 +7,11 @@
     "cpu": "Intel Core i7-9750H @ 2.60GHz",
     "cores": "6 physical / 12 logical",
     "ram_gb": 7.8,
-    "gpu": "NVIDIA GeForce GTX 1660 Ti with Max-Q Design, 4GB VRAM",
+    "gpu": "NVIDIA GeForce GTX 1660 Ti with Max-Q Design, 6144 MiB (6 GB) VRAM",
     "gpu_cuda_verified": false,
     "os": "Windows 11 (10.0.26300)",
-    "python": "3.13.14"
+    "python": "3.13.14",
+    "gpu_note": "旧值 4GB 来自 Win32_VideoController.AdapterRAM 的 uint32 溢出；nvidia-smi 与注册表 qwMemorySize 均确认 6144 MiB"
   },
   "experiments": [
     {
@@ -53,21 +54,157 @@
         "未做学习率临界值的二分精确定位（无教学增益）"
       ],
       "verified_at": "2026-12-12"
+    },
+    {
+      "id": "EXP-02",
+      "title": "损失函数敏感性：一个录错的数据点能造成多大偏差",
+      "title_en": "Loss Function Sensitivity to an Outlier",
+      "knowledge_point": "K01-02",
+      "status": "VERIFIED",
+      "device": "CPU",
+      "gpu_used": false,
+      "gpu_not_used_reason": "数据量 41 条，无 GPU 必要",
+      "dependencies": {
+        "python": "3.13.14",
+        "numpy": "2.5.5"
+      },
+      "code": "experiments/exp-02-loss-functions/run_experiment.py",
+      "results": "experiments/exp-02-loss-functions/results/metrics.json",
+      "run_command": "python run_experiment.py",
+      "key_findings": [
+        "同一离群点使 MSE 斜率偏移 0.1041，MAE 仅 0.0049，差 21 倍",
+        "MSE 10 万步 w=0.8376 距闭式解 0.0192 是未收敛：200 万步与 OLS 逐位一致",
+        "MAE 固定步长最后 200 步标准差 0.7966（横跳），递减步长 0.0674，差 11.8 倍",
+        "给 MSE 加衰减反而更差（gap 0.0192→0.1467），学习率策略必须匹配损失形状"
+      ],
+      "verified_at": "2026-12-12"
+    },
+    {
+      "id": "EXP-03",
+      "title": "过拟合、训练曲线与数据泄漏",
+      "title_en": "Overfitting, Training Curves and Data Leakage",
+      "knowledge_point": "K01-04",
+      "status": "VERIFIED",
+      "device": "CPU",
+      "gpu_used": false,
+      "gpu_not_used_reason": "多项式回归数据量小",
+      "dependencies": {
+        "python": "3.13.14",
+        "numpy": "2.5.5",
+        "matplotlib": "3.11.2"
+      },
+      "code": "experiments/exp-03-overfitting/run_experiment.py",
+      "results": "experiments/exp-03-overfitting/results/metrics.json",
+      "run_command": "python run_experiment.py",
+      "key_findings": [
+        "验证集最优 5 阶（val MSE 0.11535）；15 阶训练 0.0230 但验证 183469.87，差 798 万倍",
+        "9 阶训练曲线：验证损失第 190 轮见底 0.12757，之后回升至 0.13687（训练仍在降）",
+        "法方程 XᵀX 条件数 8.1e20 导致 15 阶训练误差反升，是数值崩溃非过拟合；改 SVD+逐列归一化后单调",
+        "数据泄漏：在验证集挑阶又在同一验证集报分，报告值 0.11535 比真实测试 0.17119 乐观 0.05584"
+      ],
+      "verified_at": "2026-12-12"
+    },
+    {
+      "id": "EXP-04",
+      "title": "Python 基础程序（BMI 计算器 + 成绩统计）",
+      "title_en": "Python Basics: BMI Calculator + Grade Stats",
+      "knowledge_point": "K03-01/02",
+      "status": "VERIFIED",
+      "device": "CPU",
+      "gpu_used": false,
+      "gpu_not_used_reason": "纯 Python 基础程序，无 GPU 相关计算",
+      "dependencies": {
+        "python": "3.13.14"
+      },
+      "code": "experiments/exp-04-python-basics/run_experiment.py",
+      "results": "experiments/exp-04-python-basics/results/metrics.json",
+      "run_command": "python run_experiment.py",
+      "key_findings": [
+        "24/24 断言全部通过，同输入重跑核心字段逐位一致",
+        "bool 是 int 子类（True+1==2）、/ 返回 float、// 取整、% 取余均实测",
+        "0.1+0.2=0.30000000000000004 不等于 0.3，round 后可比",
+        "BMI 四分类与四个边界(18.5/24.0/28.0)按 WS/T 428-2013 判定，实测一致"
+      ],
+      "verified_at": "2026-12-12"
     }
   ],
   "planned_experiments": [
-    {"id": "EXP-02", "title": "训练/验证/测试划分与过拟合演示", "knowledge_point": "K01-04", "device": "CPU", "status": "NOT_STARTED"},
-    {"id": "EXP-03", "title": "Python 基础程序（BMI 计算器 + 成绩统计）", "knowledge_point": "K03-01/02", "device": "CPU", "status": "NOT_STARTED"},
-    {"id": "EXP-04", "title": "NumPy 向量化 vs for 循环性能对比", "knowledge_point": "K03-04", "device": "CPU", "status": "NOT_STARTED"},
-    {"id": "EXP-05", "title": "CPU vs GPU 矩阵乘法性能对比", "knowledge_point": "K06-01", "device": "CPU+GPU", "status": "NOT_STARTED"},
-    {"id": "EXP-06", "title": "Pandas 数据清洗实战", "knowledge_point": "K05-02", "device": "CPU", "status": "NOT_STARTED"},
-    {"id": "EXP-07", "title": "手动实现两层神经网络与反向传播", "knowledge_point": "K08-02", "device": "CPU", "status": "NOT_STARTED"},
-    {"id": "EXP-08", "title": "PyTorch 训练 MNIST", "knowledge_point": "K09-02", "device": "CPU", "status": "NOT_STARTED"},
-    {"id": "EXP-09", "title": "Attention 最小实现", "knowledge_point": "K11-01", "device": "CPU", "status": "NOT_STARTED"},
-    {"id": "EXP-10", "title": "Tokenizer 与 Embedding 实验", "knowledge_point": "K13-01/02", "device": "CPU", "status": "NOT_STARTED"},
-    {"id": "EXP-11", "title": "向量相似度检索", "knowledge_point": "K16-01", "device": "CPU", "status": "NOT_STARTED"},
-    {"id": "EXP-12", "title": "RAG 检索与生成对照实验（含失败模式）", "knowledge_point": "K16-02", "device": "CPU", "status": "NOT_STARTED"},
-    {"id": "EXP-13", "title": "Agent 工具调用", "knowledge_point": "K17-02", "device": "CPU", "status": "NOT_STARTED"},
-    {"id": "EXP-14", "title": "本地小模型运行与量化前后对比", "knowledge_point": "K21-01", "device": "GPU", "status": "NOT_STARTED"}
+    {
+      "id": "EXP-05",
+      "title": "NumPy 向量化 vs for 循环性能对比",
+      "knowledge_point": "K03-04",
+      "device": "CPU",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "EXP-06",
+      "title": "CPU vs GPU 矩阵乘法性能对比",
+      "knowledge_point": "K06-01",
+      "device": "CPU+GPU",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "EXP-07",
+      "title": "Pandas 数据清洗实战",
+      "knowledge_point": "K05-02",
+      "device": "CPU",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "EXP-08",
+      "title": "手动实现两层神经网络与反向传播",
+      "knowledge_point": "K08-02",
+      "device": "CPU",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "EXP-09",
+      "title": "PyTorch 训练 MNIST",
+      "knowledge_point": "K09-02",
+      "device": "CPU",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "EXP-10",
+      "title": "Attention 最小实现",
+      "knowledge_point": "K11-01",
+      "device": "CPU",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "EXP-11",
+      "title": "Tokenizer 与 Embedding 实验",
+      "knowledge_point": "K13-01/02",
+      "device": "CPU",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "EXP-12",
+      "title": "向量相似度检索",
+      "knowledge_point": "K16-01",
+      "device": "CPU",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "EXP-13",
+      "title": "RAG 检索与生成对照实验（含失败模式）",
+      "knowledge_point": "K16-02",
+      "device": "CPU",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "EXP-14",
+      "title": "Agent 工具调用",
+      "knowledge_point": "K17-02",
+      "device": "CPU",
+      "status": "NOT_STARTED"
+    },
+    {
+      "id": "EXP-15",
+      "title": "本地小模型运行与量化前后对比",
+      "knowledge_point": "K21-01",
+      "device": "GPU",
+      "status": "NOT_STARTED"
+    }
   ]
 }

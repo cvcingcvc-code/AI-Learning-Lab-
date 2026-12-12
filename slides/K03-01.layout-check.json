@@ -1,0 +1,131 @@
+{
+  "file": "K03-01.pptx",
+  "slides": 21,
+  "page_size_pt": [
+    960.0,
+    540.0
+  ],
+  "per_slide": [
+    {
+      "slide": 1,
+      "text_shapes": 3,
+      "pictures": 0
+    },
+    {
+      "slide": 2,
+      "text_shapes": 3,
+      "pictures": 0
+    },
+    {
+      "slide": 3,
+      "text_shapes": 3,
+      "pictures": 0
+    },
+    {
+      "slide": 4,
+      "text_shapes": 10,
+      "pictures": 0
+    },
+    {
+      "slide": 5,
+      "text_shapes": 3,
+      "pictures": 0
+    },
+    {
+      "slide": 6,
+      "text_shapes": 6,
+      "pictures": 0
+    },
+    {
+      "slide": 7,
+      "text_shapes": 3,
+      "pictures": 0
+    },
+    {
+      "slide": 8,
+      "text_shapes": 2,
+      "pictures": 1
+    },
+    {
+      "slide": 9,
+      "text_shapes": 22,
+      "pictures": 0
+    },
+    {
+      "slide": 10,
+      "text_shapes": 3,
+      "pictures": 0
+    },
+    {
+      "slide": 11,
+      "text_shapes": 6,
+      "pictures": 0
+    },
+    {
+      "slide": 12,
+      "text_shapes": 3,
+      "pictures": 0
+    },
+    {
+      "slide": 13,
+      "text_shapes": 3,
+      "pictures": 0
+    },
+    {
+      "slide": 14,
+      "text_shapes": 10,
+      "pictures": 0
+    },
+    {
+      "slide": 15,
+      "text_shapes": 2,
+      "pictures": 1
+    },
+    {
+      "slide": 16,
+      "text_shapes": 27,
+      "pictures": 0
+    },
+    {
+      "slide": 17,
+      "text_shapes": 13,
+      "pictures": 0
+    },
+    {
+      "slide": 18,
+      "text_shapes": 3,
+      "pictures": 0
+    },
+    {
+      "slide": 19,
+      "text_shapes": 12,
+      "pictures": 0
+    },
+    {
+      "slide": 20,
+      "text_shapes": 3,
+      "pictures": 0
+    },
+    {
+      "slide": 21,
+      "text_shapes": 12,
+      "pictures": 0
+    }
+  ],
+  "issues": {
+    "out_of_bounds": [],
+    "overflow": [],
+    "overlap": [],
+    "empty_slides": [],
+    "bad_font": [],
+    "broken_image": []
+  },
+  "summary": {
+    "out_of_bounds": 0,
+    "overflow": 0,
+    "overlap": 0,
+    "empty_slides": 0,
+    "bad_font": 0,
+    "broken_image": 0
+  }
+}

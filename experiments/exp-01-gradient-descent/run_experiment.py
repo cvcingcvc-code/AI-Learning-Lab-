@@ -226,7 +226,7 @@ def main():
                 "cpu": "Intel Core i7-9750H @ 2.60GHz",
                 "cores": "6 physical / 12 logical",
                 "ram_gb": 7.8,
-                "gpu_present": "NVIDIA GeForce GTX 1660 Ti Max-Q (4GB) — 本实验未使用",
+                "gpu_present": "NVIDIA GeForce GTX 1660 Ti Max-Q (6144 MiB / 6GB) — 本实验未使用",
             },
         },
         "data": {

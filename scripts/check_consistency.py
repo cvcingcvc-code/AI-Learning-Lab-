@@ -41,6 +41,11 @@ def _e1():
                       .read_text(encoding="utf-8"))
 
 
+def _e4():
+    return json.loads((ROOT / "experiments/exp-04-python-basics/results/metrics.json")
+                      .read_text(encoding="utf-8"))
+
+
 def _decimals(shown):
     """按实际显示精度算小数位：尾随零是为对齐表格补的，不算有效精度。
     例：183469.87300 -> 3 位（对应 metrics 183469.87278 保留 3 位为 183469.873）。"""
@@ -54,6 +59,9 @@ def _trace_specs():
     d15 = next(s for s in e3["degree_sweep"] if s["degree"] == 15)
     d5 = next(s for s in e3["degree_sweep"] if s["degree"] == 5)
     c = e3["training_curve"]
+    e4 = _e4()
+    bmi = {r["name"]: r for r in e4["bmi_results"]}
+    lf = e4["language_facts"]
     specs = {
         "textbooks/K01-03-gradient-descent.md": {
             "6355.05": e1["main_run"]["loss_start"],
@@ -84,6 +92,20 @@ def _trace_specs():
             "0.13687": c["val_mse_final"],
             "0.18742": next(r["test_mse"] for r in e3["degree_test_control"]["rows"]
                             if r["degree"] == 4),
+        },
+        "textbooks/K03-01-first-python.md": {
+            "900": lf["width_times_height"],
+            "128": lf["two_pow_seven"],
+            "14.0": lf["mixed_type_result"],
+            "0.30000000000000004": lf["float_sum_01_02"],
+            "16.33": bmi["甲"]["bmi_rounded"],
+            "22.20": bmi["乙"]["bmi_rounded"],
+            "26.78": bmi["丙"]["bmi_rounded"],
+            "31.02": bmi["丁"]["bmi_rounded"],
+            "411": e4["score_stats"]["total"],
+            "82.2": e4["score_stats"]["average"],
+            "92": e4["score_stats"]["max"],
+            "66": e4["score_stats"]["min"],
         },
     }
     return specs

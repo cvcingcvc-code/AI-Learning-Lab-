@@ -111,13 +111,42 @@
           "visual_rendering": "UNVERIFIED (no PowerPoint/LibreOffice; geometry check only)"
         },
         "published_at": "2026-12-12"
+      },
+      {
+        "id": "K03-01",
+        "title": "第一行 Python：变量、类型与表达式",
+        "module": "M03",
+        "experiment": "EXP-04",
+        "artifacts": {
+          "markdown": "textbooks/K03-01-first-python.md",
+          "pdf_b5": "textbooks/K03-01-B5.pdf",
+          "pdf_mobile": "textbooks/K03-01-mobile.pdf",
+          "pptx": "slides/K03-01.pptx",
+          "diagrams": [
+            "diagrams/fig-k0301-bmi-flow.svg|png",
+            "diagrams/fig-k0301-types.svg|png"
+          ],
+          "experiment_code": "experiments/exp-04-python-basics/run_experiment.py",
+          "experiment_results": "experiments/exp-04-python-basics/results/metrics.json",
+          "evaluation": "evaluations/EVAL-K03-01-01.md"
+        },
+        "verification": {
+          "experiment_executed": true,
+          "experiment_reproducible": true,
+          "checks": "24/24 断言通过，重跑逐位一致",
+          "pdf_layout_checked": "PASS (16p B5 / 21p mobile, 0 overflow/blank/garbled)",
+          "pptx_layout_checked": "PASS (21 slides, 0 out-of-bounds/overflow/overlap/empty)",
+          "consistency_checked": "PASS (12 溯源锚点 + 注入测试)",
+          "human_read_test": "HUMAN_UNTESTED",
+          "scientific_review": "PASS (EVAL-K03-01-01, 93/100)"
+        },
+        "published_at": "2026-12-12"
       }
     ],
     "drafted_pending": [
       "K01-01 人工智能是什么：从规则到学习",
       "K02-01 程序是怎样跑起来的",
       "K02-02 文件、路径与命令行",
-      "K03-01 第一行 Python",
       "K03-02 列表、字典与循环"
     ]
   },

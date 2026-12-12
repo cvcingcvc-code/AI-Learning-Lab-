@@ -4,17 +4,17 @@
   "map_updated": "2026-12-12",
   "modules_total": 24,
   "lessons_total": 56,
-  "published": 3,
+  "published": 4,
   "by_status": {
-    "PUBLISHED": 3,
+    "PUBLISHED": 4,
     "VERIFIED": 0,
-    "DRAFTED": 5,
+    "DRAFTED": 4,
     "NOT_STARTED": 48
   },
   "by_status_cn": {
-    "已发布": 3,
+    "已发布": 4,
     "已验证": 0,
-    "初稿": 5,
+    "初稿": 4,
     "未开始": 48
   },
   "by_level": {
@@ -29,11 +29,12 @@
     "L3-L4": 1
   },
   "with_experiment": 1,
-  "completion_pct": 5.36,
+  "completion_pct": 7.14,
   "published_ids": [
     "K01-02",
     "K01-03",
-    "K01-04"
+    "K01-04",
+    "K03-01"
   ],
   "self_consistent": true,
   "modules": [
@@ -59,10 +60,10 @@
       "id": "M03",
       "title": "Python 编程与数据结构",
       "lessons": 4,
-      "published": 0,
-      "drafted": 2,
+      "published": 1,
+      "drafted": 1,
       "not_started": 2,
-      "pct": 0.0
+      "pct": 25.0
     },
     {
       "id": "M04",
