@@ -1,0 +1,237 @@
+{
+  "experiment": "EXP-03 overfitting-and-leakage",
+  "status": "VERIFIED",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "numpy": "2.5.5",
+    "device": "CPU only"
+  },
+  "data": {
+    "train_n": 18,
+    "val_n": 60,
+    "test_n": 60,
+    "true_function": "sin(1.4x)*2 + 0.35x^2 - 1.2",
+    "noise_sd": 0.3
+  },
+  "degree_sweep": [
+    {
+      "degree": 1,
+      "train_mse": 1.06383,
+      "val_mse": 0.98321,
+      "gap": -0.08062
+    },
+    {
+      "degree": 2,
+      "train_mse": 0.1742,
+      "val_mse": 0.13218,
+      "gap": -0.04202
+    },
+    {
+      "degree": 3,
+      "train_mse": 0.17329,
+      "val_mse": 0.13893,
+      "gap": -0.03435
+    },
+    {
+      "degree": 4,
+      "train_mse": 0.08874,
+      "val_mse": 0.11543,
+      "gap": 0.0267
+    },
+    {
+      "degree": 5,
+      "train_mse": 0.0851,
+      "val_mse": 0.11535,
+      "gap": 0.03025
+    },
+    {
+      "degree": 6,
+      "train_mse": 0.07532,
+      "val_mse": 0.19422,
+      "gap": 0.1189
+    },
+    {
+      "degree": 7,
+      "train_mse": 0.06818,
+      "val_mse": 0.38382,
+      "gap": 0.31564
+    },
+    {
+      "degree": 8,
+      "train_mse": 0.06785,
+      "val_mse": 0.29615,
+      "gap": 0.2283
+    },
+    {
+      "degree": 9,
+      "train_mse": 0.0676,
+      "val_mse": 0.53871,
+      "gap": 0.47111
+    },
+    {
+      "degree": 10,
+      "train_mse": 0.06517,
+      "val_mse": 0.76904,
+      "gap": 0.70387
+    },
+    {
+      "degree": 11,
+      "train_mse": 0.06511,
+      "val_mse": 0.72464,
+      "gap": 0.65953
+    },
+    {
+      "degree": 12,
+      "train_mse": 0.05745,
+      "val_mse": 8.46471,
+      "gap": 8.40726
+    },
+    {
+      "degree": 13,
+      "train_mse": 0.02681,
+      "val_mse": 1418.24937,
+      "gap": 1418.22256
+    },
+    {
+      "degree": 14,
+      "train_mse": 0.02582,
+      "val_mse": 10064.04715,
+      "gap": 10064.02133
+    },
+    {
+      "degree": 15,
+      "train_mse": 0.02298,
+      "val_mse": 183469.87278,
+      "gap": 183469.8498
+    }
+  ],
+  "numerical_diagnostics": {
+    "per_degree": [
+      {
+        "degree": 1,
+        "cond_raw_xtx": 6.044,
+        "cond_normalized": 2.986,
+        "max_abs_coef": 0.6441
+      },
+      {
+        "degree": 2,
+        "cond_raw_xtx": 65.09,
+        "cond_normalized": 9.418,
+        "max_abs_coef": 2.355
+      },
+      {
+        "degree": 3,
+        "cond_raw_xtx": 891.4,
+        "cond_normalized": 33.97,
+        "max_abs_coef": 2.363
+      },
+      {
+        "degree": 4,
+        "cond_raw_xtx": 19350.0,
+        "cond_normalized": 118.8,
+        "max_abs_coef": 3.036
+      },
+      {
+        "degree": 5,
+        "cond_raw_xtx": 421300.0,
+        "cond_normalized": 483.9,
+        "max_abs_coef": 2.793
+      },
+      {
+        "degree": 6,
+        "cond_raw_xtx": 15550000.0,
+        "cond_normalized": 2475.0,
+        "max_abs_coef": 2.792
+      },
+      {
+        "degree": 7,
+        "cond_raw_xtx": 804400000.0,
+        "cond_normalized": 12800.0,
+        "max_abs_coef": 3.288
+      },
+      {
+        "degree": 8,
+        "cond_raw_xtx": 145400000000.0,
+        "cond_normalized": 138100.0,
+        "max_abs_coef": 5.943
+      },
+      {
+        "degree": 9,
+        "cond_raw_xtx": 3000000000000.0,
+        "cond_normalized": 456600.0,
+        "max_abs_coef": 8.21
+      },
+      {
+        "degree": 10,
+        "cond_raw_xtx": 66350000000000.0,
+        "cond_normalized": 1801000.0,
+        "max_abs_coef": 23.47
+      },
+      {
+        "degree": 11,
+        "cond_raw_xtx": 2702000000000000.0,
+        "cond_normalized": 8809000.0,
+        "max_abs_coef": 20.98
+      },
+      {
+        "degree": 12,
+        "cond_raw_xtx": 2.019e+17,
+        "cond_normalized": 55650000.0,
+        "max_abs_coef": 299.2
+      },
+      {
+        "degree": 13,
+        "cond_raw_xtx": 7.957e+18,
+        "cond_normalized": 695700000.0,
+        "max_abs_coef": 3364.0
+      },
+      {
+        "degree": 14,
+        "cond_raw_xtx": 4.602e+19,
+        "cond_normalized": 16830000000.0,
+        "max_abs_coef": 8197.0
+      },
+      {
+        "degree": 15,
+        "cond_raw_xtx": 8.135e+20,
+        "cond_normalized": 163600000000.0,
+        "max_abs_coef": 33740.0
+      }
+    ],
+    "train_mse_monotonic": true,
+    "monotonic_violations": [],
+    "note": "训练误差必须随阶数单调不增，这是「假设空间嵌套」的数学必然。早期版本用 X^T X 法方程求解，15 阶 cond(X^T X)=8.1e20 超过 float64 精度，训练误差反常升到 12.49 —— 那是浮点崩溃，不是过拟合。改用 SVD + 逐列归一化后单调性成立。"
+  },
+  "best_degree_by_validation": {
+    "degree": 5,
+    "train_mse": 0.0851,
+    "val_mse": 0.11535,
+    "gap": 0.03025
+  },
+  "worst_overfit": {
+    "degree": 15,
+    "train_mse": 0.02298,
+    "val_mse": 183469.87278,
+    "gap": 183469.8498
+  },
+  "training_curve": {
+    "degree": 9,
+    "epochs": 600,
+    "best_epoch": 190,
+    "train_mse_at_best": 0.08489,
+    "val_mse_at_best": 0.12757,
+    "train_mse_final": 0.07605,
+    "val_mse_final": 0.13687,
+    "note": "训练损失单调下降，验证损失先降后升。最低点之后继续训练，只是在背噪声。"
+  },
+  "data_leakage": {
+    "leaked_best_degree": 5,
+    "leaked_reported_val_mse": 0.11535,
+    "leaked_actual_test_mse": 0.17119,
+    "leak_optimism": 0.05584,
+    "honest_best_degree": 4,
+    "honest_test_mse": 0.18595,
+    "note": "在验证集上挑阶数，又在同一验证集上报告分数 —— 这是最常见也最隐蔽的泄漏。报告的分数比真实测试分数乐观 0.0558。诚实做法需在训练集内再切开发集。"
+  }
+}

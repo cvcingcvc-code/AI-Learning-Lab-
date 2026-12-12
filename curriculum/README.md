@@ -10,15 +10,19 @@
 
 ## 进度总览
 
+> 此表由 `scripts/progress.py` 自动生成，请勿手改。最新版本见
+> [progress/STATUS.md](../progress/STATUS.md)。
+
 | 指标 | 数值 |
 |---|---|
 | 一级模块 | 24 |
-| 知识点总数 | 55 |
-| `PUBLISHED` | **1** |
-| `DRAFTED` | 8 |
-| `NOT_STARTED` | 46 |
+| 知识点总数 | 56 |
+| `PUBLISHED` | **3** |
+| `DRAFTED` | 5 |
+| `NOT_STARTED` | 48 |
 
-**这个表不好看，但它是真的。** 本项目拒绝用「已覆盖 55 个知识点」这种说法。
+**这个表不好看，但它是真的。** 本项目拒绝用「已覆盖 56 个知识点」这种说法——
+「规划了」和「讲清楚了」是两件事，只有 `PUBLISHED` 才算后者。
 
 ---
 
@@ -27,11 +31,11 @@
 | 编号 | 知识点 | 层级 | 前置 | 状态 | 产出 |
 |---|---|---|---|---|---|
 | K01-01 | 人工智能是什么：从规则到学习 | L0 | — | `DRAFTED` | — |
-| K01-02 | 模型、参数与损失 | L0 | K01-01 | `DRAFTED` | — |
+| K01-02 | **模型、参数与损失：机器到底在「学」什么** | L0 | K01-01 | **`PUBLISHED`** | [教材](../textbooks/K01-02-model-params-loss.md) · [实验](../experiments/exp-02-loss-functions/) · [PPT](../slides/K01-02.pptx) |
 | K01-03 | **梯度下降：机器是怎么「学会」的** | L0–L2 | K01-02 | **`PUBLISHED`** | [教材](../textbooks/K01-03-gradient-descent.md) · [实验](../experiments/exp-01-gradient-descent/) · [PPT](../slides/K01-03-gradient-descent.pptx) |
-| K01-04 | 训练、验证与测试：如何判断模型真的学会了 | L1–L2 | K01-03 | `NOT_STARTED` | — |
+| K01-04 | **训练、验证与测试：如何判断模型真的学会了** | L1–L2 | K01-03 | **`PUBLISHED`** | [教材](../textbooks/K01-04-train-val-test-overfitting.md) · [实验](../experiments/exp-03-overfitting/) · [PPT](../slides/K01-04.pptx) |
 
-**K01-03 是当前唯一的完整示例**，可作为其他知识点的质量标准参照。
+**K01-02 → K01-03 → K01-04 已构成一条完整的依赖链**：模型与损失（学什么）→ 梯度下降（怎么学）→ 训练验证测试（怎么判断学会了）。这三课可作为其他知识点的质量标准参照。
 
 ---
 

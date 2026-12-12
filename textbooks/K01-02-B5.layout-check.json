@@ -1,0 +1,23 @@
+{
+  "file": "K01-02-B5.pdf",
+  "pages": 22,
+  "page_size_pt": [
+    498.9,
+    708.7
+  ],
+  "margin_checked_pt": 51.0,
+  "total_chars": 14675,
+  "issues": {
+    "overflow": [],
+    "blank": [],
+    "garbled": [],
+    "size_mismatch": []
+  },
+  "summary": {
+    "overflow": 0,
+    "blank": 0,
+    "garbled": 0,
+    "size_mismatch": 0
+  },
+  "verdict": "PASS"
+}

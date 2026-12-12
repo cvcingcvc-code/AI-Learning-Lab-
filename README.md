@@ -101,16 +101,23 @@ case-studies/        真实产品与项目案例（阶段 4 才开始）
 
 ## 知识体系进度（诚实版）
 
+> 以下数字由 `scripts/progress.py` 从 [KNOWLEDGE_MAP.json](knowledge-graph/KNOWLEDGE_MAP.json)
+> 自动计算生成。**本文件不再手写统计数字**——历史上曾出现「55 / 56 / 46 / 47」四份文件
+> 四个数字的冲突，根因就是手抄。需要最新进度请查看 [progress/STATUS.md](progress/STATUS.md)。
+
 | 模块 | 状态 |
 |---|---|
-| M01 人工智能基础认知 | 3 个知识点已成型，1 个已发布 |
-| M02 计算机与操作系统基础 | 2 个初稿 |
-| M03 Python 编程与数据结构 | 3 个初稿 |
-| M04–M24 其余 21 个模块 | 已规划，未开始 |
+| M01 人工智能基础认知 | 4 个知识点，3 已发布，1 初稿 |
+| M02 计算机与操作系统基础 | 3 个知识点，2 初稿，1 未开始 |
+| M03 Python 编程与数据结构 | 4 个知识点，2 初稿，2 未开始 |
+| M04–M24 其余 21 个模块 | 共 45 个知识点，全部未开始 |
 
-**总计 55 个知识点，1 个已发布，8 个初稿，46 个未开始。**
+**总计 56 个知识点，3 个已发布，5 个初稿，48 个未开始。**
 
-完整依赖图见 [KNOWLEDGE_MAP.json](knowledge-graph/KNOWLEDGE_MAP.json)。
+已发布：`K01-02` 模型参数与损失、`K01-03` 梯度下降、`K01-04` 训练验证与测试。
+
+完整依赖图见 [KNOWLEDGE_MAP.json](knowledge-graph/KNOWLEDGE_MAP.json)，
+实时统计见 [progress/STATUS.md](progress/STATUS.md)。
 
 这个数字不好看，但它是真的。项目会按**知识依赖顺序**推进，不按热度。
 

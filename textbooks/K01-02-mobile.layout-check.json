@@ -1,0 +1,23 @@
+{
+  "file": "K01-02-mobile.pdf",
+  "pages": 29,
+  "page_size_pt": [
+    419.5,
+    595.3
+  ],
+  "margin_checked_pt": 36.9,
+  "total_chars": 15093,
+  "issues": {
+    "overflow": [],
+    "blank": [],
+    "garbled": [],
+    "size_mismatch": []
+  },
+  "summary": {
+    "overflow": 0,
+    "blank": 0,
+    "garbled": 0,
+    "size_mismatch": 0
+  },
+  "verdict": "PASS"
+}

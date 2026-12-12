@@ -11,19 +11,49 @@
     "PUBLISHED": "教材已通过验收并入库"
   },
   "ai_research_progress": {
-    "note": "AI 侧的课程生产与验证进度",
+    "note": "AI 侧的课程生产与验证进度。★ 统计数字由 scripts/progress.py 从 knowledge-graph/KNOWLEDGE_MAP.json 自动计算，请勿手改。",
     "modules_total": 24,
     "modules_with_content": 3,
-    "knowledge_points_total": 55,
+    "knowledge_points_total": 56,
     "by_status": {
-      "PUBLISHED": 1,
+      "PUBLISHED": 3,
       "VERIFIED": 0,
-      "DRAFTED": 8,
+      "DRAFTED": 5,
       "UNTESTED": 0,
       "RESEARCHING": 0,
-      "NOT_STARTED": 46
+      "NOT_STARTED": 48
     },
+    "stats_source": "scripts/progress.py -> progress/STATUS.json",
     "published": [
+      {
+        "id": "K01-02",
+        "title": "模型、参数与损失：机器到底在「学」什么",
+        "module": "M01",
+        "experiment": "EXP-02",
+        "artifacts": {
+          "markdown": "textbooks/K01-02-model-params-loss.md",
+          "pdf_b5": "textbooks/K01-02-B5.pdf",
+          "pdf_mobile": "textbooks/K01-02-mobile.pdf",
+          "pptx": "slides/K01-02.pptx",
+          "diagrams": [
+            "diagrams/fig-k0102-model-loop.png",
+            "diagrams/fig-k0102-loss-shapes.png",
+            "diagrams/fig-k0102-robust-fit.png"
+          ],
+          "experiment_code": "experiments/exp-02-loss-functions/run_experiment.py",
+          "experiment_results": "experiments/exp-02-loss-functions/results/metrics.json"
+        },
+        "verification": {
+          "experiment_executed": true,
+          "experiment_reproducible": true,
+          "pdf_layout_checked": "PASS (22p B5 / 29p mobile, 0 overflow, 0 blank, 0 garbled)",
+          "pptx_layout_checked": "PASS (29 slides, 0 out-of-bounds, 0 overflow, 0 overlap, 0 empty)",
+          "checker_sensitivity_validated": true,
+          "human_read_test": "HUMAN_UNTESTED",
+          "visual_rendering": "UNVERIFIED (no PowerPoint/LibreOffice; geometry check only)"
+        },
+        "published_at": "2026-12-12"
+      },
       {
         "id": "K01-03",
         "title": "梯度下降：机器是怎么「学会」的",
@@ -53,17 +83,42 @@
           "scientific_review": "PASS (EVAL-K01-03-01, 92/100)"
         },
         "published_at": "2026-12-12"
+      },
+      {
+        "id": "K01-04",
+        "title": "训练、验证与测试：如何判断模型真的学会了",
+        "module": "M01",
+        "experiment": "EXP-03",
+        "artifacts": {
+          "markdown": "textbooks/K01-04-train-val-test-overfitting.md",
+          "pdf_b5": "textbooks/K01-04-B5.pdf",
+          "pdf_mobile": "textbooks/K01-04-mobile.pdf",
+          "pptx": "slides/K01-04.pptx",
+          "diagrams": [
+            "diagrams/fig-k0104-split.png",
+            "diagrams/fig-k0104-overfit.png"
+          ],
+          "experiment_code": "experiments/exp-03-overfitting/run_experiment.py",
+          "experiment_results": "experiments/exp-03-overfitting/results/metrics.json"
+        },
+        "verification": {
+          "experiment_executed": true,
+          "experiment_reproducible": true,
+          "pdf_layout_checked": "PASS (24p B5 / 31p mobile, 0 overflow, 0 blank, 0 garbled)",
+          "pptx_layout_checked": "PASS (30 slides, 0 out-of-bounds, 0 overflow, 0 overlap, 0 empty)",
+          "checker_sensitivity_validated": true,
+          "human_read_test": "HUMAN_UNTESTED",
+          "visual_rendering": "UNVERIFIED (no PowerPoint/LibreOffice; geometry check only)"
+        },
+        "published_at": "2026-12-12"
       }
     ],
     "drafted_pending": [
       "K01-01 人工智能是什么：从规则到学习",
-      "K01-02 模型、参数与损失",
       "K02-01 程序是怎样跑起来的",
       "K02-02 文件、路径与命令行",
       "K03-01 第一行 Python",
-      "K03-02 列表、字典与循环",
-      "K01-04 训练、验证与测试（依赖 K01-03，可优先推进）",
-      "K03-03 函数与模块（依赖 K03-02）"
+      "K03-02 列表、字典与循环"
     ]
   },
   "learner_progress": {
@@ -78,7 +133,13 @@
     "repo": "F:\\AI-Learning-Lab-workspace\\repo",
     "venv": "F:\\AI-Learning-Lab-workspace\\venv",
     "python": "3.13.14",
-    "gpu_available": "GTX 1660 Ti Max-Q 4GB (CUDA 可用性未验证)",
-    "renderer_available": "none (no PowerPoint/LibreOffice/WPS) -> programmatic layout check only"
+    "gpu": {
+      "model": "NVIDIA GeForce GTX 1660 Ti Max-Q",
+      "vram_mib": 6144,
+      "driver": "581.80",
+      "verified_by": "nvidia-smi",
+      "note": "★ 早期报告写 4GB 是错的。Get-CimInstance Win32_VideoController 的 AdapterRAM 是 uint32，>4GB 会溢出成 4GB；注册表 HardwareInformation.qwMemorySize 与 nvidia-smi 一致为 6GB。"
+    },
+    "renderer_available": "none (no PowerPoint/LibreOffice/WPS) -> programmatic layout check only; PPT visual QA marked UNVERIFIED"
   }
 }

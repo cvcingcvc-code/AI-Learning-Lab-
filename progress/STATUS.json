@@ -1,0 +1,257 @@
+{
+  "source": "knowledge-graph/KNOWLEDGE_MAP.json",
+  "map_version": "0.1.0",
+  "map_updated": "2026-12-12",
+  "modules_total": 24,
+  "lessons_total": 56,
+  "published": 3,
+  "by_status": {
+    "PUBLISHED": 3,
+    "VERIFIED": 0,
+    "DRAFTED": 5,
+    "NOT_STARTED": 48
+  },
+  "by_status_cn": {
+    "已发布": 3,
+    "已验证": 0,
+    "初稿": 5,
+    "未开始": 48
+  },
+  "by_level": {
+    "L0": 3,
+    "L0-L1": 3,
+    "L0-L2": 1,
+    "L1": 4,
+    "L1-L2": 11,
+    "L2": 17,
+    "L2-L3": 9,
+    "L3": 7,
+    "L3-L4": 1
+  },
+  "with_experiment": 1,
+  "completion_pct": 5.36,
+  "published_ids": [
+    "K01-02",
+    "K01-03",
+    "K01-04"
+  ],
+  "self_consistent": true,
+  "modules": [
+    {
+      "id": "M01",
+      "title": "人工智能基础认知",
+      "lessons": 4,
+      "published": 3,
+      "drafted": 1,
+      "not_started": 0,
+      "pct": 75.0
+    },
+    {
+      "id": "M02",
+      "title": "计算机与操作系统基础",
+      "lessons": 3,
+      "published": 0,
+      "drafted": 2,
+      "not_started": 1,
+      "pct": 0.0
+    },
+    {
+      "id": "M03",
+      "title": "Python 编程与数据结构",
+      "lessons": 4,
+      "published": 0,
+      "drafted": 2,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M04",
+      "title": "线性代数、概率统计与微积分",
+      "lessons": 3,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 3,
+      "pct": 0.0
+    },
+    {
+      "id": "M05",
+      "title": "数据清洗、数据分析与数据工程",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M06",
+      "title": "CPU、GPU、CUDA、VRAM 与算力",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M07",
+      "title": "机器学习与经典算法",
+      "lessons": 3,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 3,
+      "pct": 0.0
+    },
+    {
+      "id": "M08",
+      "title": "深度学习与神经网络",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M09",
+      "title": "PyTorch 与模型训练框架",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M10",
+      "title": "自然语言处理",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M11",
+      "title": "Transformer 与 Attention",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M12",
+      "title": "大语言模型及其底层原理",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M13",
+      "title": "Token、Tokenizer、Embedding 与上下文",
+      "lessons": 3,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 3,
+      "pct": 0.0
+    },
+    {
+      "id": "M14",
+      "title": "Prompt Engineering 与 Context Engineering",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M15",
+      "title": "API、SDK、后端服务及数据库",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M16",
+      "title": "RAG、向量检索与知识库",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M17",
+      "title": "AI Agent、记忆、规划与工具调用",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M18",
+      "title": "MCP、A2A、多 Agent 协作与工作流",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M19",
+      "title": "多模态、图像、视频与语音生成",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M20",
+      "title": "模型微调、LoRA、强化学习与模型对齐",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M21",
+      "title": "模型量化、本地部署及推理优化",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M22",
+      "title": "AI Coding、软件工程及自动化",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M23",
+      "title": "AI 安全、隐私、可靠性与模型评估",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    },
+    {
+      "id": "M24",
+      "title": "企业 AI 落地、商业应用与综合项目",
+      "lessons": 2,
+      "published": 0,
+      "drafted": 0,
+      "not_started": 2,
+      "pct": 0.0
+    }
+  ]
+}

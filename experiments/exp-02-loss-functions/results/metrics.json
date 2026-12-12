@@ -1,0 +1,162 @@
+{
+  "experiment": "EXP-02 loss-function-sensitivity",
+  "status": "VERIFIED",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "numpy": "2.5.5",
+    "device": "CPU only"
+  },
+  "data": {
+    "n_samples": 41,
+    "true_slope": 0.9,
+    "outlier": {
+      "x": 100.0,
+      "recorded_y": 15.0,
+      "expected_y": 98.0,
+      "gap": -83.0
+    }
+  },
+  "reference_ols": {
+    "with_outlier": {
+      "w": 0.8184,
+      "b": 11.5645
+    },
+    "without_outlier": {
+      "w": 0.932,
+      "b": 5.8379
+    },
+    "note": "OLS 闭式解等价于最小化 MSE，所以它和 MSE 一样被离群点带偏。这不是训练没调好，是损失函数选择的结果。"
+  },
+  "fits": {
+    "mse": {
+      "label": "MSE（平方误差）",
+      "lr0": 9.51163e-05,
+      "decay": 1e+18,
+      "steps": 100000,
+      "with_outlier": {
+        "w": 0.8376,
+        "b": 10.0916,
+        "loss": 163.3405,
+        "diverged": false
+      },
+      "without_outlier": {
+        "w": 0.9417,
+        "b": 5.0996,
+        "loss": 2.5189,
+        "diverged": false
+      },
+      "w_shift_from_one_point": 0.1041
+    },
+    "mae": {
+      "label": "MAE（绝对误差）",
+      "lr0": 0.0232724,
+      "decay": 200.0,
+      "steps": 100000,
+      "with_outlier": {
+        "w": 0.9622,
+        "b": 3.0106,
+        "loss": 3.4574,
+        "diverged": false
+      },
+      "without_outlier": {
+        "w": 0.967,
+        "b": 2.8528,
+        "loss": 1.4521,
+        "diverged": false
+      },
+      "w_shift_from_one_point": 0.0049
+    },
+    "huber": {
+      "label": "Huber（δ=5）",
+      "lr0": 0.00465448,
+      "decay": 200.0,
+      "steps": 100000,
+      "with_outlier": {
+        "w": 0.9768,
+        "b": 2.2369,
+        "loss": 11.9505,
+        "diverged": false
+      },
+      "without_outlier": {
+        "w": 0.9827,
+        "b": 1.9808,
+        "loss": 2.0341,
+        "diverged": false
+      },
+      "w_shift_from_one_point": 0.0058
+    }
+  },
+  "convergence_audit": {
+    "loss": "mse",
+    "steps_short": 100000,
+    "w_at_short": 0.8376,
+    "w_ols": 0.8184,
+    "gap_at_short": 0.0192,
+    "steps_long": 2000000,
+    "w_at_long": 0.8184,
+    "gap_at_long": 0.0,
+    "hessian_eig_min": 0.216537,
+    "hessian_eig_max": 10513.4469,
+    "condition_number": 48552.7,
+    "lr_used": 9.51163e-05,
+    "lr_stable_limit": 0.000190233,
+    "slow_mode_decay_per_step": 0.999979404,
+    "steps_to_reduce_slow_error_10x": 111796,
+    "decay_probe": {
+      "decay_200": {
+        "w": 0.96507,
+        "gap_to_ols": 0.146665
+      },
+      "decay_1000": {
+        "w": 0.95523,
+        "gap_to_ols": 0.136826
+      },
+      "decay_1000000000000000000": {
+        "w": 0.83759,
+        "gap_to_ols": 0.019185
+      }
+    },
+    "note": "10 万步时 w 距闭式解 0.0192，不是 MSE 有偏，而是慢方向还没走完。慢模式每步只衰减 (1-lr*λmin)，衰减 10 倍需 11.2 万步；跑到 200 万步后与闭式解逐位一致。反向对照：给二次型的 MSE 加步长衰减会把距闭式解的差距从 0.0192 放大到 0.1467，因为衰减直接削减有效步数。这提醒：看到「实验结果和理论不符」时，先排除优化没收敛。"
+  },
+  "oscillation_demo": {
+    "fixed_lr": {
+      "w": 0.0,
+      "loss": 41.5018,
+      "w_min": 0.0,
+      "w_max": 1.5932,
+      "w_range": 1.5932,
+      "w_last200_std": 0.7966
+    },
+    "decaying_lr": {
+      "w": 0.9617,
+      "loss": 7.6634,
+      "w_min": 0.0,
+      "w_max": 1.5932,
+      "w_range": 1.5932,
+      "w_last200_std": 0.0674
+    },
+    "note": "MAE 固定步长时 w 在 w_min 与 w_max 之间反复横跳，最后 200 步标准差仍显著大于 0，2000 步后不收敛；改用递减步长后震荡被压平并收敛到真实斜率附近。「震荡」不靠肉眼判断，由最后 200 步标准差量化。"
+  },
+  "robustness_ranking": [
+    {
+      "rank": 1,
+      "loss": "mae",
+      "label": "MAE（绝对误差）",
+      "w_shift": 0.0049
+    },
+    {
+      "rank": 2,
+      "loss": "huber",
+      "label": "Huber（δ=5）",
+      "w_shift": 0.0058
+    },
+    {
+      "rank": 3,
+      "loss": "mse",
+      "label": "MSE（平方误差）",
+      "w_shift": 0.1041
+    }
+  ],
+  "conclusion": "同一个离群点，MSE/OLS 的斜率被明显拉偏，MAE 几乎不受影响，Huber 居中。损失函数不是实现细节，它决定了模型认为「哪种错误更不可接受」。"
+}

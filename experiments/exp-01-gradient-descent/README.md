@@ -160,7 +160,7 @@ lr < 2/λmax ≈ 2/12000 ≈ 1.67e-4
 | 空输入静默失败 | 只发 `RuntimeWarning`，返回 `NaN`，函数"正常"跑完 | 入口加 `ValueError` |
 | 边界测试描述错误 | 注释写"w 梯度恒为 0"，实际不为 0 | 改为「参数不可辨识」+ 双起点实证 |
 
-详见 `ERROR_LIBRARY.md` ERR-01、ERR-02。
+详见 `ERROR_LIBRARY.md` ERR-2026-12-12-01、ERR-2026-12-12-02。
 
 ### 9.2 NaN 输入的实际行为
 

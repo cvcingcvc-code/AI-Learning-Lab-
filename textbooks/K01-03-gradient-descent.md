@@ -152,7 +152,9 @@ b ← b − lr × dL/db
 | NumPy | 2.5.5 |
 | 计算设备 | **仅 CPU**（本实验未使用 GPU） |
 
-> 说明：本机装有 NVIDIA GTX 1660 Ti Max-Q (4GB)，但本实验数据量极小，GPU 传输开销反而更大，因此**有意只使用 CPU**。这不是因为没有 GPU 而找的借口。
+> 说明：本机装有 NVIDIA GTX 1660 Ti Max-Q（**独立显存 6144 MiB**，`nvidia-smi` 核验），但本实验数据量极小，GPU 传输开销反而更大，因此**有意只使用 CPU**。这不是因为没有 GPU 而找的借口。
+>
+> ⚠️ 一处已修正的事实错误：本教材 v1.0 初版曾写「(4GB)」，那是错的。真实显存为 6GB。错误来源是 `Get-CimInstance Win32_VideoController` 的 `AdapterRAM` 字段为 uint32，超过 4GB 会溢出。详见 `ERROR_LIBRARY.md`（ERR-2026-12-12-08）。
 
 ### 5.2 数据
 
